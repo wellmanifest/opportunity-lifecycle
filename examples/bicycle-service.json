@@ -1,0 +1,50 @@
+{
+  "schema": "wellmanifest.opportunity-lifecycle/matrix/v1",
+  "matrixId": "bicycle_service_example",
+  "revision": 1,
+  "dimensions": [
+    { "id": "place", "values": ["workshop", "at_customer"] },
+    { "id": "work", "values": ["frame_welding", "brake_adjustment", "repair_course"] },
+    { "id": "channel", "values": ["own_form", "example_portal"] }
+  ],
+  "assessments": [
+    {
+      "pair": { "place": "at_customer", "work": "frame_welding" },
+      "result": "inconsistent",
+      "reason": { "kind": "logical", "text": "In this example the welding station cannot leave the workshop.", "evidence": [] }
+    },
+    {
+      "pair": { "work": "repair_course", "channel": "example_portal" },
+      "result": "inconsistent",
+      "reason": { "kind": "normative", "text": "The terms of this invented portal allow repairs only.", "evidence": ["https://portal.example/terms"] }
+    },
+    {
+      "pair": { "place": "workshop", "work": "brake_adjustment" },
+      "result": "compatible",
+      "reason": { "kind": "logical", "text": "The work needs only hand tools, which the workshop has.", "evidence": [] }
+    },
+    {
+      "pair": { "place": "workshop", "channel": "own_form" },
+      "result": "compatible",
+      "reason": { "kind": "logical", "text": "The form asks for a date on which the bicycle can be brought in.", "evidence": [] }
+    },
+    {
+      "pair": { "work": "brake_adjustment", "channel": "own_form" },
+      "result": "compatible",
+      "reason": { "kind": "logical", "text": "The form has a field for this work.", "evidence": [] }
+    },
+    {
+      "pair": { "place": "at_customer", "work": "repair_course" },
+      "result": "unreviewed",
+      "reason": { "kind": "missing_information", "text": "Nobody has checked whether customers have enough space.", "evidence": [] }
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "visits",
+      "select": { "place": "at_customer", "work": "brake_adjustment" },
+      "reason": "Short work that may be worth a visit. Demand is not known."
+    }
+  ],
+  "executionAuthorized": false
+}

@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wellmanifest.com/schemas/opportunity-matrix/v1",
+  "title": "Wellmanifest Opportunity Matrix v1",
+  "description": "Dimensions of an opportunity and the reviewed pairs of their values. There is no field for a score, a price or a probability.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "matrixId", "revision", "dimensions", "assessments", "hypotheses", "executionAuthorized"],
+  "properties": {
+    "schema": { "const": "wellmanifest.opportunity-lifecycle/matrix/v1" },
+    "matrixId": { "$ref": "#/$defs/id" },
+    "revision": { "type": "integer", "minimum": 1 },
+    "dimensions": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "values"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "values": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": { "$ref": "#/$defs/id" }
+          }
+        }
+      }
+    },
+    "assessments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["pair", "result", "reason"],
+        "properties": {
+          "pair": { "$ref": "#/$defs/selection", "minProperties": 2, "maxProperties": 2 },
+          "result": { "enum": ["compatible", "inconsistent", "unreviewed"] },
+          "reason": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["kind", "text", "evidence"],
+            "properties": {
+              "kind": { "enum": ["logical", "empirical", "normative", "missing_information"] },
+              "text": { "type": "string", "pattern": "\\S" },
+              "evidence": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": { "type": "string", "pattern": "^(https|scope|urg|urn):\\S+$" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "hypotheses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "select", "reason"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "select": { "$ref": "#/$defs/selection", "minProperties": 1 },
+          "reason": { "type": "string", "pattern": "\\S" }
+        }
+      }
+    },
+    "executionAuthorized": { "const": false }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+    "selection": {
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/id" },
+      "additionalProperties": { "$ref": "#/$defs/id" }
+    }
+  }
+}
