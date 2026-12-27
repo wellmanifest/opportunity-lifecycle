@@ -63,4 +63,4 @@ python3 -m unittest discover -s tests
 
 - The text of a reason is not checked. A number written there is still only an opinion.
 - Three values that only conflict together cannot be recorded, because the comparison is made in pairs.
-- Probability and risk belong to ol-03, market evidence to ol-05, and a paid pilot to ol-07.
+- Probability and risk belong to ol-03, market evidence to [MARKET.md](MARKET.md), and a paid pilot to ol-07.
