@@ -79,4 +79,4 @@ python3 standard/risk_check.py new.json --previous old.json
 
 - The check does not open the evidence, the policy or the URG assessment. It tests that the reference is there.
 - Amounts are not converted between units.
-- Plans with several steps belong to ol-04.
+- Plans with several steps are described in [PLAN.md](PLAN.md).

@@ -1,0 +1,170 @@
+{
+  "schema": "wellmanifest.opportunity-lifecycle/plan/v1",
+  "planId": "bicycle_visits_plan",
+  "revision": 1,
+  "riskDigest": "sha256:7b8b06019fc5ea8c34ad537c4e6352bb735b902b2de8725acb09372880d270d5",
+  "cash": {
+    "unit": "PLN",
+    "available": "2000",
+    "reserve": "1500",
+    "evidence": "urn:example:balance:1"
+  },
+  "stages": [
+    {
+      "id": "one_visit",
+      "purpose": "One paid visit with borrowed tools.",
+      "option": "try_visits",
+      "gates": [
+        {
+          "kind": "payer",
+          "state": "confirmed",
+          "evidence": "urn:example:payer:1",
+          "validUntil": "2027-01-31",
+          "alternatives": []
+        },
+        {
+          "kind": "scope_and_price",
+          "state": "confirmed",
+          "evidence": "urn:example:scope_and_price:1",
+          "validUntil": "2027-01-31",
+          "alternatives": []
+        }
+      ],
+      "exit": {
+        "cost": "0",
+        "keeps": "What the visit taught."
+      }
+    },
+    {
+      "id": "ten_visits",
+      "purpose": "Ten visits with a rented van.",
+      "option": "try_visits",
+      "gates": [
+        {
+          "kind": "payer",
+          "state": "unknown",
+          "evidence": null,
+          "validUntil": null,
+          "alternatives": []
+        },
+        {
+          "kind": "partner",
+          "state": "unknown",
+          "evidence": null,
+          "validUntil": null,
+          "alternatives": [
+            "https://van-rental.example"
+          ]
+        }
+      ],
+      "exit": {
+        "cost": "100",
+        "keeps": "The customers."
+      }
+    },
+    {
+      "id": "own_van",
+      "purpose": "Buy a van.",
+      "option": "try_visits",
+      "gates": [
+        {
+          "kind": "payer",
+          "state": "unknown",
+          "evidence": null,
+          "validUntil": null,
+          "alternatives": []
+        }
+      ],
+      "exit": null
+    },
+    {
+      "id": "portal_leads",
+      "purpose": "Collect requests from the portal.",
+      "option": "collect_portal_requests",
+      "gates": [],
+      "exit": {
+        "cost": "0",
+        "keeps": "Nothing."
+      }
+    }
+  ],
+  "paths": [
+    {
+      "id": "small_steps",
+      "stages": [
+        "one_visit",
+        "ten_visits"
+      ]
+    },
+    {
+      "id": "buy_first",
+      "stages": [
+        "own_van",
+        "ten_visits"
+      ]
+    },
+    {
+      "id": "from_portal",
+      "stages": [
+        "portal_leads",
+        "one_visit"
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "customers_pay",
+      "assumption": "Most customers accept the visit price.",
+      "stages": {
+        "one_visit": {
+          "succeeds": true,
+          "spends": "60",
+          "receives": "150"
+        },
+        "ten_visits": {
+          "succeeds": true,
+          "spends": "400",
+          "receives": "1500"
+        },
+        "own_van": {
+          "succeeds": true,
+          "spends": "450",
+          "receives": "0"
+        },
+        "portal_leads": {
+          "succeeds": true,
+          "spends": "0",
+          "receives": "0"
+        }
+      }
+    },
+    {
+      "id": "customers_do_not_pay",
+      "assumption": "Customers want visits only when they are free.",
+      "stages": {
+        "one_visit": {
+          "succeeds": false,
+          "spends": "60",
+          "receives": "0"
+        },
+        "ten_visits": {
+          "succeeds": false,
+          "spends": "400",
+          "receives": "0"
+        },
+        "own_van": {
+          "succeeds": false,
+          "spends": "450",
+          "receives": "0"
+        },
+        "portal_leads": {
+          "succeeds": true,
+          "spends": "0",
+          "receives": "0"
+        }
+      }
+    }
+  ],
+  "facts": [],
+  "executionAuthorized": false
+}
