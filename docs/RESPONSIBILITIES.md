@@ -38,4 +38,5 @@ address answered 404, which only says that nothing was visible there.
 
 ## Still open
 
-- `wellmanifest/complementarity` still calls its own purpose unconfirmed, so ol-04 must pin a revision.
+- `wellmanifest/complementarity` still calls its own purpose unconfirmed. The [plan](PLAN.md) does not use its relations. The first
+  record that does must pin a revision.
