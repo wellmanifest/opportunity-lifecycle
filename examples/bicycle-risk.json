@@ -1,0 +1,148 @@
+{
+  "schema": "wellmanifest.opportunity-lifecycle/risk/v1",
+  "riskId": "bicycle_visits_example",
+  "revision": 1,
+  "events": [
+    {
+      "id": "visit_paid",
+      "kind": "success",
+      "statement": "An offered visit is accepted and paid.",
+      "population": "Customers who asked for a visit",
+      "horizon": "30 days from the offer",
+      "estimate": {
+        "method": "wilson_95",
+        "comparable": "Invented offers with the same work and price.",
+        "outcomes": [
+          {
+            "evidence": "urn:example:visit:1",
+            "occurred": "yes"
+          },
+          {
+            "evidence": "urn:example:visit:2",
+            "occurred": "yes"
+          },
+          {
+            "evidence": "urn:example:visit:3",
+            "occurred": "no"
+          },
+          {
+            "evidence": "urn:example:visit:4",
+            "occurred": "no"
+          },
+          {
+            "evidence": "urn:example:visit:5",
+            "occurred": "no"
+          },
+          {
+            "evidence": "urn:example:visit:6",
+            "occurred": "no"
+          },
+          {
+            "evidence": "urn:example:visit:7",
+            "occurred": "no"
+          },
+          {
+            "evidence": "urn:example:visit:8",
+            "occurred": "no"
+          },
+          {
+            "evidence": "urn:example:visit:9",
+            "occurred": "unknown"
+          },
+          {
+            "evidence": "urn:example:visit:10",
+            "occurred": "unknown"
+          }
+        ]
+      },
+      "loss": null
+    },
+    {
+      "id": "course_paid",
+      "kind": "success",
+      "statement": "A repair course is ordered and paid.",
+      "population": "Customers who asked about the course",
+      "horizon": "30 days from the offer",
+      "estimate": {
+        "method": "unknown",
+        "reason": "Nobody has offered the course yet."
+      },
+      "loss": null
+    },
+    {
+      "id": "wasted_travel",
+      "kind": "harm",
+      "statement": "The customer is absent and the travel is wasted.",
+      "population": "Agreed visits",
+      "horizon": "The day of the visit",
+      "estimate": {
+        "method": "documented_range",
+        "low": "0.05",
+        "high": "0.2",
+        "basis": "An invented range from an invented logbook.",
+        "evidence": [
+          "https://logbook.example/visits"
+        ]
+      },
+      "loss": {
+        "unit": "PLN",
+        "low": "40",
+        "high": "120",
+        "basis": "Invented cost of travel and time."
+      }
+    }
+  ],
+  "independence": null,
+  "commonCauses": [
+    {
+      "id": "van_breaks_down",
+      "reason": "Both services need the same van.",
+      "prevents": [
+        "visit_paid",
+        "course_paid"
+      ]
+    }
+  ],
+  "options": [
+    {
+      "id": "try_visits",
+      "events": [
+        "visit_paid",
+        "wasted_travel"
+      ],
+      "constraints": [
+        {
+          "reference": "https://policy.example/visits",
+          "state": "allowed"
+        }
+      ],
+      "gaps": [
+        {
+          "gap": "urn:uritime:gap:visit-insurance",
+          "state": "unknown",
+          "assessment": null,
+          "costToResolve": {
+            "unit": "hours",
+            "low": "1",
+            "high": "3",
+            "basis": "One call to the insurer."
+          }
+        }
+      ]
+    },
+    {
+      "id": "collect_portal_requests",
+      "events": [
+        "visit_paid"
+      ],
+      "constraints": [
+        {
+          "reference": "https://portal.example/terms",
+          "state": "prohibited"
+        }
+      ],
+      "gaps": []
+    }
+  ],
+  "executionAuthorized": false
+}

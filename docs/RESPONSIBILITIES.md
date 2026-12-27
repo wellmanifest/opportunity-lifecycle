@@ -23,7 +23,7 @@ address answered 404, which only says that nothing was visible there.
 | "These two add to each other" | `wellmanifest/complementarity` | 5839dd2 | Refer to a relation. Without a trial it stays `unknown`. |
 | The trial itself | `semcod/complementarity` | not public | Run there. |
 | Allowed or not allowed | `wellmanifest/policy-dsl` | e821a2e | A score never replaces a decision of the policy. |
-| The order of work and its signals | `wellmanifest/priority` | 8c57cde | Give readings to it. Do not define another ranking. |
+| The order of work and its signals | `wellmanifest/priority` | 8c57cde | Give it one [reading](RISK.md#reading-for-priority). Do not define another ranking. |
 | Technical contradictions | `wellmanifest/triz` | af68707 | Refer to a case. |
 | Published prices | `subactor/offer`, under `wellmanifest/offer` | 19ab6fd | Refer to them. Never copy a price. |
 | An offer to one client and its acceptance | a separate project, not public | not public | An accepted offer is evidence. An estimate is not. |
@@ -38,6 +38,4 @@ address answered 404, which only says that nothing was visible there.
 
 ## Still open
 
-- A reading of `priority` is one number or `null`, never a range. ol-03 must keep the range here and say which number it
-  passes on.
 - `wellmanifest/complementarity` still calls its own purpose unconfirmed, so ol-04 must pin a revision.

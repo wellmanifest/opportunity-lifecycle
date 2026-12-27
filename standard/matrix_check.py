@@ -10,7 +10,7 @@ import json
 import math
 import sys
 from collections import Counter
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from pathlib import Path
 from typing import Any
 
@@ -130,15 +130,15 @@ def summarize(matrix: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def check_successor(old: dict[str, Any], new: dict[str, Any]) -> None:
-    """A changed matrix needs the next revision, so one revision always means one content."""
-    for matrix in (old, new):
-        if found := validate(matrix):
+def check_successor(old: Any, new: Any, key: str = "matrixId", check: Callable[[Any], list[dict[str, str]]] = validate) -> None:
+    """Changed content needs the next revision, so one revision always means one content."""
+    for record in (old, new):
+        if found := check(record):
             raise ValueError(f"{found[0]['code']}: {found[0]['detail']}")
-    if old["matrixId"] != new["matrixId"]:
-        raise ValueError("OPL-007: different matrixId")
+    if old[key] != new[key]:
+        raise ValueError(f"OPL-007: different {key}")
     if digest(old) != digest(new) and new["revision"] != old["revision"] + 1:
-        raise ValueError("OPL-007: a changed matrix needs the next revision")
+        raise ValueError("OPL-007: changed content needs the next revision")
 
 
 def main() -> int:
