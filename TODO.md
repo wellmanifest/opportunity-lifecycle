@@ -1,0 +1,11 @@
+# TODO
+
+The text and the live status of each task are in the local Planfile.
+
+- [ ] ol-01 (P0)
+- [ ] ol-02 (P1)
+- [ ] ol-03 (P1)
+- [ ] ol-04 (P1)
+- [ ] ol-05 (P1)
+- [ ] ol-06 (P1)
+- [ ] ol-07 (P2)
