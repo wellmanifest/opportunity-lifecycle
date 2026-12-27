@@ -1,0 +1,437 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wellmanifest.com/schemas/opportunity-market/v1",
+  "title": "Wellmanifest Opportunity Market Evidence v1",
+  "description": "What was read about a market, how far an opportunity got, and whether AI was measured to help. Decimal numbers are strings.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "marketId",
+    "revision",
+    "sources",
+    "opportunities",
+    "executionAuthorized"
+  ],
+  "properties": {
+    "schema": {
+      "const": "wellmanifest.opportunity-lifecycle/market/v1"
+    },
+    "marketId": {
+      "$ref": "#/$defs/id"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "address",
+          "kind",
+          "readAt",
+          "publishedAt",
+          "sample",
+          "use"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "address": {
+            "$ref": "#/$defs/reference"
+          },
+          "kind": {
+            "enum": [
+              "description",
+              "statistics",
+              "price_list",
+              "request_listing",
+              "buyer_message"
+            ]
+          },
+          "readAt": {
+            "$ref": "#/$defs/date"
+          },
+          "publishedAt": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/$defs/date"
+              }
+            ]
+          },
+          "sample": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "seen",
+              "total",
+              "depth"
+            ],
+            "properties": {
+              "seen": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "total": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                ]
+              },
+              "depth": {
+                "$ref": "#/$defs/text"
+              }
+            }
+          },
+          "use": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "state",
+              "terms"
+            ],
+            "properties": {
+              "state": {
+                "enum": [
+                  "allowed",
+                  "prohibited",
+                  "unknown"
+                ]
+              },
+              "terms": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "#/$defs/reference"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "opportunities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "statement",
+          "signals",
+          "progress",
+          "competitors",
+          "trial",
+          "decision"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "statement": {
+            "$ref": "#/$defs/text"
+          },
+          "signals": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "source",
+                "says"
+              ],
+              "properties": {
+                "source": {
+                  "$ref": "#/$defs/id"
+                },
+                "says": {
+                  "$ref": "#/$defs/text"
+                }
+              }
+            }
+          },
+          "progress": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "stage",
+                "at",
+                "evidence",
+                "real"
+              ],
+              "properties": {
+                "stage": {
+                  "enum": [
+                    "qualified",
+                    "quoted",
+                    "accepted",
+                    "paid",
+                    "delivered",
+                    "settled"
+                  ]
+                },
+                "at": {
+                  "$ref": "#/$defs/date"
+                },
+                "evidence": {
+                  "$ref": "#/$defs/reference"
+                },
+                "real": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "competitors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "source",
+                "says"
+              ],
+              "properties": {
+                "source": {
+                  "$ref": "#/$defs/id"
+                },
+                "says": {
+                  "$ref": "#/$defs/text"
+                }
+              }
+            }
+          },
+          "trial": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "cases",
+                  "costPerMinute",
+                  "unit",
+                  "arms"
+                ],
+                "properties": {
+                  "cases": {
+                    "type": "array",
+                    "minItems": 1,
+                    "uniqueItems": true,
+                    "items": {
+                      "$ref": "#/$defs/reference"
+                    }
+                  },
+                  "costPerMinute": {
+                    "$ref": "#/$defs/decimal"
+                  },
+                  "unit": {
+                    "$ref": "#/$defs/text"
+                  },
+                  "arms": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "manual",
+                      "rules",
+                      "ai_with_review"
+                    ],
+                    "properties": {
+                      "manual": {
+                        "oneOf": [
+                          {
+                            "type": "null"
+                          },
+                          {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                              "minutes",
+                              "otherCost",
+                              "errors",
+                              "severeErrors",
+                              "abstained"
+                            ],
+                            "properties": {
+                              "minutes": {
+                                "$ref": "#/$defs/decimal"
+                              },
+                              "otherCost": {
+                                "$ref": "#/$defs/decimal"
+                              },
+                              "errors": {
+                                "type": "integer",
+                                "minimum": 0
+                              },
+                              "severeErrors": {
+                                "type": "integer",
+                                "minimum": 0
+                              },
+                              "abstained": {
+                                "type": "integer",
+                                "minimum": 0
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "rules": {
+                        "oneOf": [
+                          {
+                            "type": "null"
+                          },
+                          {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                              "minutes",
+                              "otherCost",
+                              "errors",
+                              "severeErrors",
+                              "abstained"
+                            ],
+                            "properties": {
+                              "minutes": {
+                                "$ref": "#/$defs/decimal"
+                              },
+                              "otherCost": {
+                                "$ref": "#/$defs/decimal"
+                              },
+                              "errors": {
+                                "type": "integer",
+                                "minimum": 0
+                              },
+                              "severeErrors": {
+                                "type": "integer",
+                                "minimum": 0
+                              },
+                              "abstained": {
+                                "type": "integer",
+                                "minimum": 0
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "ai_with_review": {
+                        "oneOf": [
+                          {
+                            "type": "null"
+                          },
+                          {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                              "minutes",
+                              "otherCost",
+                              "errors",
+                              "severeErrors",
+                              "abstained"
+                            ],
+                            "properties": {
+                              "minutes": {
+                                "$ref": "#/$defs/decimal"
+                              },
+                              "otherCost": {
+                                "$ref": "#/$defs/decimal"
+                              },
+                              "errors": {
+                                "type": "integer",
+                                "minimum": 0
+                              },
+                              "severeErrors": {
+                                "type": "integer",
+                                "minimum": 0
+                              },
+                              "abstained": {
+                                "type": "integer",
+                                "minimum": 0
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "decision": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "result",
+              "reason",
+              "evidence"
+            ],
+            "properties": {
+              "result": {
+                "enum": [
+                  "keep",
+                  "defer",
+                  "reject"
+                ]
+              },
+              "reason": {
+                "$ref": "#/$defs/text"
+              },
+              "evidence": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "$ref": "#/$defs/reference"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "executionAuthorized": {
+      "const": false
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "text": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "date": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "decimal": {
+      "type": "string",
+      "pattern": "^(?:0|[1-9][0-9]{0,14})(?:\\.[0-9]{0,5}[1-9])?$"
+    },
+    "reference": {
+      "type": "string",
+      "pattern": "^(https|scope|urg|urn):\\S+$"
+    }
+  }
+}

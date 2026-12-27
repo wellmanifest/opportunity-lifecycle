@@ -1,0 +1,171 @@
+{
+  "schema": "wellmanifest.opportunity-lifecycle/market/v1",
+  "marketId": "bicycle_market_example",
+  "revision": 1,
+  "sources": [
+    {
+      "id": "portal",
+      "address": "https://portal.example",
+      "kind": "request_listing",
+      "readAt": "2026-12-27",
+      "publishedAt": "2026-12-20",
+      "sample": {
+        "seen": 3,
+        "total": null,
+        "depth": "Titles and dates of the first page."
+      },
+      "use": {
+        "state": "allowed",
+        "terms": "https://portal.example/terms"
+      }
+    },
+    {
+      "id": "old_forum",
+      "address": "https://old-forum.example",
+      "kind": "request_listing",
+      "readAt": "2026-12-27",
+      "publishedAt": "2026-06-01",
+      "sample": {
+        "seen": 1,
+        "total": 1,
+        "depth": "The whole post."
+      },
+      "use": {
+        "state": "allowed",
+        "terms": "https://old-forum.example/terms"
+      }
+    },
+    {
+      "id": "rival_shop",
+      "address": "https://rival-shop.example",
+      "kind": "description",
+      "readAt": "2026-12-27",
+      "publishedAt": null,
+      "sample": {
+        "seen": 1,
+        "total": 1,
+        "depth": "The page with services."
+      },
+      "use": {
+        "state": "allowed",
+        "terms": "https://rival-shop.example/terms"
+      }
+    },
+    {
+      "id": "own_form",
+      "address": "https://own-form.example",
+      "kind": "buyer_message",
+      "readAt": "2026-12-27",
+      "publishedAt": "2026-12-22",
+      "sample": {
+        "seen": 1,
+        "total": 1,
+        "depth": "The whole message."
+      },
+      "use": {
+        "state": "allowed",
+        "terms": "https://own-form.example/terms"
+      }
+    }
+  ],
+  "opportunities": [
+    {
+      "id": "home_visits",
+      "statement": "Brake adjustment at the customer's home.",
+      "signals": [
+        {
+          "source": "portal",
+          "says": "Three people ask for a visit."
+        },
+        {
+          "source": "own_form",
+          "says": "One person asks for a date."
+        }
+      ],
+      "progress": [
+        {
+          "stage": "qualified",
+          "at": "2026-12-23",
+          "evidence": "urn:example:qualified:1",
+          "real": true
+        },
+        {
+          "stage": "quoted",
+          "at": "2026-12-24",
+          "evidence": "urn:example:quoted:1",
+          "real": true
+        }
+      ],
+      "competitors": [
+        {
+          "source": "rival_shop",
+          "says": "Offers visits in the same town."
+        }
+      ],
+      "trial": {
+        "cases": [
+          "urn:example:case:1",
+          "urn:example:case:2",
+          "urn:example:case:3",
+          "urn:example:case:4",
+          "urn:example:case:5"
+        ],
+        "costPerMinute": "2",
+        "unit": "PLN",
+        "arms": {
+          "manual": {
+            "minutes": "100",
+            "otherCost": "0",
+            "errors": 1,
+            "severeErrors": 0,
+            "abstained": 0
+          },
+          "rules": {
+            "minutes": "40",
+            "otherCost": "0",
+            "errors": 1,
+            "severeErrors": 0,
+            "abstained": 2
+          },
+          "ai_with_review": {
+            "minutes": "45",
+            "otherCost": "6",
+            "errors": 1,
+            "severeErrors": 0,
+            "abstained": 1
+          }
+        }
+      },
+      "decision": {
+        "result": "keep",
+        "reason": "A buyer asked and received a quote.",
+        "evidence": [
+          "urn:example:quoted:1"
+        ]
+      }
+    },
+    {
+      "id": "repair_courses",
+      "statement": "Evening repair course.",
+      "signals": [
+        {
+          "source": "old_forum",
+          "says": "One person asked in June."
+        },
+        {
+          "source": "rival_shop",
+          "says": "Says that courses are popular."
+        }
+      ],
+      "progress": [],
+      "competitors": [],
+      "trial": null,
+      "decision": {
+        "result": "defer",
+        "reason": "No recent request was found.",
+        "evidence": []
+      }
+    }
+  ],
+  "executionAuthorized": false
+}

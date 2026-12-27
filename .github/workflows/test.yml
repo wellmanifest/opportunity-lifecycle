@@ -27,3 +27,4 @@ jobs:
       - run: python standard/matrix_check.py examples/bicycle-service.json
       - run: python standard/risk_check.py examples/bicycle-risk.json
       - run: python standard/plan_check.py examples/bicycle-plan.json examples/bicycle-risk.json --as-of 2026-12-27
+      - run: python standard/market_check.py examples/bicycle-market.json --as-of 2026-12-27 --max-age 14
