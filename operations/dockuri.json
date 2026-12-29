@@ -266,6 +266,70 @@
           "executionAuthorized": {"const": false}
         }
       }
+    },
+    {
+      "id": "evaluate_lead_time_cohort",
+      "name": "evaluate_lead_time_cohort",
+      "uri": "proc://wellmanifest-opportunity-lifecycle/evaluate-lead-time-cohort/v1",
+      "desc": "Evaluate same-cohort before/after lead-time distributions and waiting-owner bottlenecks read-only without timestamp imputation or execution authority.",
+      "effects": ["pure"],
+      "runtimeRef": "standard/lead_time_cohort.py:evaluate_lead_time_cohort",
+      "tags": ["opportunity-lifecycle", "throughput", "lead-time-cohort", "atlas-r657"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["cohort_id", "baseline_window", "candidate_window", "records"],
+        "properties": {
+          "cohort_id": {"type": "string"},
+          "baseline_window": {"type": "object"},
+          "candidate_window": {"type": "object"},
+          "records": {"type": "array", "items": {"type": "object"}},
+          "correction_ref": {"type": ["string", "null"]}
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema",
+          "valid",
+          "comparability",
+          "cohort_id",
+          "correction_ref",
+          "baseline",
+          "candidate",
+          "before_after",
+          "findings",
+          "digest",
+          "authority",
+          "executionAuthorized",
+          "grants_execution_authority",
+          "auto_import",
+          "acceptance_granted",
+          "production_gate"
+        ],
+        "properties": {
+          "schema": {"const": "wellmanifest.opportunity-lifecycle/lead-time-cohort/v1"},
+          "valid": {"type": "boolean"},
+          "comparability": {
+            "type": "string",
+            "enum": ["COMPARABLE", "NOT_COMPARABLE", "UNKNOWN"]
+          },
+          "cohort_id": {"type": "string"},
+          "correction_ref": {"type": ["string", "null"]},
+          "baseline": {"type": "object"},
+          "candidate": {"type": "object"},
+          "before_after": {"type": "object"},
+          "findings": {"type": "array", "items": {"type": "string"}},
+          "digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+          "authority": {"const": "advisory_only"},
+          "executionAuthorized": {"const": false},
+          "grants_execution_authority": {"const": false},
+          "auto_import": {"const": false},
+          "acceptance_granted": {"const": false},
+          "production_gate": {"const": "HOLD"}
+        }
+      }
     }
   ]
 }

@@ -1,0 +1,86 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-014",
+  "summary": "Register evaluate_lead_time_cohort in Opportunity Lifecycle DockURI manifest",
+  "workstream": "integration",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-014/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "operations/dockuri.json",
+    "operations/test_dockuri_manifest.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "d6c88063d81f5b683e11f513e4e15f1aa84506e9",
+    "targetBranch": "main",
+    "outcome": "Register standard/lead_time_cohort.py:evaluate_lead_time_cohort in operations/dockuri.json as the 7th pure read-only catalog operation (proc://wellmanifest-opportunity-lifecycle/evaluate-lead-time-cohort/v1) with closed schemas and HOLD invariants, verified by operations/test_dockuri_manifest.py.",
+    "nonGoals": [
+      "Modifying standard/*, schemas/*, examples/*, tests/*, or .governance/*.",
+      "Granting execution, auto-import, approval, acceptance, or production authority."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 15,
+    "budgets": {
+      "maxImplementationFiles": 2,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 1,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Append evaluate_lead_time_cohort to operations/dockuri.json and extend operations/test_dockuri_manifest.py to validate all 7 operations against closed Draft202012 schemas and HOLD constants.",
+      "components": [
+        {
+          "name": "dockuri-manifest",
+          "paths": [
+            "operations/dockuri.json",
+            "operations/test_dockuri_manifest.py"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [
+        "Register proc://wellmanifest-opportunity-lifecycle/evaluate-lead-time-cohort/v1 in operations/dockuri.json."
+      ],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "ruff check operations/test_dockuri_manifest.py",
+          "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s operations -p 'test_*.py' -v"
+        ],
+        "evidence": "Manifest validation and all 7 live synthetic invocations pass closed outputSchema checks with 0 skips."
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -q",
+          "wellman check",
+          "PYTHONDONTWRITEBYTECODE=1 ./project/governance-check.sh"
+        ],
+        "evidence": "All 92 existing tests pass, 0 wellman errors, and GOV-PASS."
+      }
+    ]
+  }
+}
