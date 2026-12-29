@@ -94,9 +94,9 @@ class OpportunityLifecycleDockuriManifestTests(unittest.TestCase):
         self.assertIs(manifest["grants_execution_authority"], False)
 
         ops = manifest["operations"]
-        self.assertEqual(len(ops), 8)
-        self.assertEqual(len({op["id"] for op in ops}), 8)
-        self.assertEqual(len({op["uri"] for op in ops}), 8)
+        self.assertEqual(len(ops), 9)
+        self.assertEqual(len({op["id"] for op in ops}), 9)
+        self.assertEqual(len({op["uri"] for op in ops}), 9)
 
         for op in ops:
             self.assertTrue(op["uri"].startswith("proc://wellmanifest-opportunity-lifecycle/"))
@@ -108,7 +108,7 @@ class OpportunityLifecycleDockuriManifestTests(unittest.TestCase):
             self.assertIs(op["outputSchema"]["additionalProperties"], False)
             self.assertIs(op["outputSchema"]["properties"]["executionAuthorized"]["const"], False)
 
-    def test_all_eight_runtime_refs_resolve_and_execute_on_synthetic_examples(self) -> None:
+    def test_all_nine_runtime_refs_resolve_and_execute_on_synthetic_examples(self) -> None:
         manifest = _load_strict(MANIFEST_PATH)
         by_id = {op["id"]: op for op in manifest["operations"]}
         inputs: dict[str, dict[str, Any]] = {
@@ -207,6 +207,45 @@ class OpportunityLifecycleDockuriManifestTests(unittest.TestCase):
                     ],
                 },
             },
+            "evaluate_scope_comparison_guard": {
+                "snapshots": [
+                    {
+                        "snapshot_id": "canonical-smoke",
+                        "scope_kind": "canonical_native",
+                        "metric_unit": "criteria",
+                        "numerator": 14,
+                        "denominator": 564,
+                    },
+                    {
+                        "snapshot_id": "expanded-smoke",
+                        "scope_kind": "expanded_multi_repo",
+                        "metric_unit": "criteria",
+                        "numerator": 29,
+                        "denominator": 564,
+                    },
+                    {
+                        "snapshot_id": "lt-open-merge",
+                        "scope_kind": "lead_time_cohort",
+                        "metric_unit": "seconds",
+                        "numerator": 12,
+                        "denominator": 12,
+                        "stage_pair": "pr_open_to_merge",
+                        "sample_count": 12,
+                        "p50_seconds": 142.5,
+                    },
+                    {
+                        "snapshot_id": "lt-merge-accept",
+                        "scope_kind": "lead_time_cohort",
+                        "metric_unit": "seconds",
+                        "numerator": 0,
+                        "denominator": 12,
+                        "stage_pair": "merge_to_accepted",
+                        "sample_count": 0,
+                        "p50_seconds": None,
+                    },
+                ],
+                "required_stages": ["pr_open_to_merge", "merge_to_accepted"],
+            },
         }
         self.assertEqual(set(by_id), set(inputs))
 
@@ -234,6 +273,15 @@ class OpportunityLifecycleDockuriManifestTests(unittest.TestCase):
                 self.assertEqual(output["comparability"], "EXACT_MATCH")
                 self.assertEqual(output["authority"], "advisory_only")
                 self.assertIs(output["grants_execution_authority"], False)
+                self.assertIs(output["auto_import"], False)
+                self.assertIs(output["acceptance_granted"], False)
+                self.assertEqual(output["production_gate"], "HOLD")
+            elif op_id == "evaluate_scope_comparison_guard":
+                self.assertTrue(output["valid"])
+                self.assertEqual(output["status"], "SEPARATE_SCOPES_PRESERVED")
+                self.assertEqual(output["authority"], "advisory_only")
+                self.assertIs(output["grants_execution_authority"], False)
+                self.assertIs(output["executionAuthorized"], False)
                 self.assertIs(output["auto_import"], False)
                 self.assertIs(output["acceptance_granted"], False)
                 self.assertEqual(output["production_gate"], "HOLD")
