@@ -1,0 +1,87 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-018",
+  "summary": "Add read-only cross-scope readback and cohort non-comparability guard for Atlas r6.60",
+  "workstream": "application",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P0",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-018/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "standard/scope_comparison_guard.py",
+    "tests/test_scope_comparison_guard.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "88a90797f2399ecc166bc380d6732e086b2fe465",
+    "targetBranch": "main",
+    "outcome": "Add read-only evaluate_scope_comparison_guard in standard/scope_comparison_guard.py and unit tests in tests/test_scope_comparison_guard.py for Atlas r6.60 Items #1 and #5.",
+    "nonGoals": [
+      "Modifying operations/* (owned by integration).",
+      "Granting execution, approval, auto-import, or production authority."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 20,
+    "budgets": {
+      "maxImplementationFiles": 2,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 1,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Stdlib-only fail-closed guard reusing repository secret/host-path/Luhn-PAN conventions and emitting executionAuthorized: false for future DockURI registration.",
+      "components": [
+        {
+          "name": "scope-comparison-guard",
+          "paths": [
+            "standard/scope_comparison_guard.py",
+            "tests/test_scope_comparison_guard.py"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [
+        "Expose standard/scope_comparison_guard.py:evaluate_scope_comparison_guard."
+      ],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p 'test_scope_comparison_guard.py' -v"
+        ],
+        "evidence": "All non-comparability, overlap, missing-stage, security, and determinism tests pass."
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "ruff check standard/scope_comparison_guard.py tests/test_scope_comparison_guard.py",
+          "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -q",
+          "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s operations -p 'test_*.py' -q",
+          "wellman check",
+          "PYTHONDONTWRITEBYTECODE=1 ./project/governance-check.sh"
+        ],
+        "evidence": "Zero ruff issues, all tests pass, wellman 0 errors, and GOV-PASS."
+      }
+    ]
+  }
+}
