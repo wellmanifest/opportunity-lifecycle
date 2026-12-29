@@ -86,6 +86,7 @@ class MatchedCohortComparisonTests(unittest.TestCase):
 
         self.assertRegex(res["report_digest"], r"^sha256:[0-9a-f]{64}$")
         self.assertEqual(res["authority"], "advisory_only")
+        self.assertIs(res["executionAuthorized"], False)
         self.assertIs(res["grants_execution_authority"], False)
         self.assertIs(res["auto_import"], False)
         self.assertIs(res["acceptance_granted"], False)
