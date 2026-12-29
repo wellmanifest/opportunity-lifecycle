@@ -1,0 +1,306 @@
+{
+  "schema": "wellmanifest.opportunity-lifecycle/acquisition/v1",
+  "acquisitionId": "bicycle_acquisition_example",
+  "revision": 1,
+  "unit": "PLN",
+  "taxBasis": "net",
+  "cohorts": [
+    {
+      "id": "brake_check_inbound",
+      "channel": {
+        "id": "own_inbound_form",
+        "kind": "opt_in_inbound",
+        "authorization": {
+          "state": "allowed",
+          "terms": "https://own-form.example/terms"
+        },
+        "redistributionAllowed": false,
+        "autoOutreach": false
+      },
+      "freeDeliverable": {
+        "promise": "Send a photo of the brake calliper and receive the list of measurements needed for a real quote.",
+        "maxIterations": 1,
+        "maxCostPerAttempt": "5",
+        "budgetCap": "100",
+        "autoScaleBudget": false,
+        "requiresRegistration": false,
+        "truthfulFraming": true,
+        "rightsAndConsent": {
+          "dataRights": "verified",
+          "contactConsent": "explicit_opt_in",
+          "evidence": "urn:example:consent:inbound_batch_1"
+        },
+        "motivationAxes": [
+          "assurance",
+          "convenience"
+        ]
+      },
+      "settlementModel": {
+        "kind": "deposit_invoice",
+        "payer": "Bike owner booking an adjustment",
+        "priceListRef": "scope://github.com/wellmanifest/opportunity-lifecycle/prices/v1",
+        "targetContribution": "60",
+        "maxCac": "39",
+        "horizonDays": 30
+      },
+      "attempts": {
+        "count": 10,
+        "campaignCost": "10",
+        "freeAttemptCost": "40",
+        "qualificationCost": "20"
+      },
+      "clientCalibration": {
+        "problemAndGapAwareness": "observed",
+        "evidenceCalibration": "observed",
+        "verificationReadiness": "observed",
+        "budgetAndUrgencyConfirmed": "confirmed"
+      },
+      "supplyReadiness": {
+        "qualifiedMakers": [
+          {
+            "id": "workshop_alpha",
+            "availability": "confirmed",
+            "evidence": "urn:example:maker:alpha:confirmed"
+          },
+          {
+            "id": "workshop_beta",
+            "availability": "confirmed",
+            "evidence": "urn:example:maker:beta:confirmed"
+          }
+        ],
+        "requiresAlternativeMaker": true,
+        "qualityCheck": {
+          "measured": true,
+          "matchesRevision": true,
+          "evidence": "urn:example:qc:brake_batch_1"
+        }
+      },
+      "conversions": [
+        {
+          "id": "conv_cust_a",
+          "customerId": "cust_a",
+          "offerRef": "urn:example:offer:brake_adjust",
+          "offerRevision": 1,
+          "providerId": "workshop_alpha",
+          "attribution": "verified",
+          "status": "paid",
+          "receipt": "urn:example:receipt:inv_101",
+          "daysToCash": 3,
+          "revenueNet": "299",
+          "costs": {
+            "fulfillment": "90",
+            "logistics": "25",
+            "humanMinutes": "30",
+            "humanRatePerHour": "120",
+            "aiCost": "5",
+            "commissionAndPaymentFee": "0",
+            "reworkReserve": "20"
+          }
+        },
+        {
+          "id": "conv_cust_b",
+          "customerId": "cust_b",
+          "offerRef": "urn:example:offer:brake_adjust",
+          "offerRevision": 1,
+          "providerId": "workshop_beta",
+          "attribution": "verified",
+          "status": "paid",
+          "receipt": "urn:example:receipt:inv_102",
+          "daysToCash": 5,
+          "revenueNet": "299",
+          "costs": {
+            "fulfillment": "90",
+            "logistics": "25",
+            "humanMinutes": "30",
+            "humanRatePerHour": "120",
+            "aiCost": "5",
+            "commissionAndPaymentFee": "0",
+            "reworkReserve": "20"
+          }
+        },
+        {
+          "id": "conv_demo_only",
+          "customerId": "cust_demo",
+          "offerRef": "urn:example:offer:brake_adjust",
+          "offerRevision": 1,
+          "providerId": "workshop_alpha",
+          "attribution": "verified",
+          "status": "demo",
+          "receipt": null,
+          "daysToCash": null,
+          "revenueNet": null,
+          "costs": {
+            "fulfillment": null,
+            "logistics": null,
+            "humanMinutes": null,
+            "humanRatePerHour": null,
+            "aiCost": null,
+            "commissionAndPaymentFee": null,
+            "reworkReserve": null
+          }
+        }
+      ],
+      "openGaps": []
+    },
+    {
+      "id": "zero_paid_trial",
+      "channel": {
+        "id": "public_video_demo",
+        "kind": "public_demo",
+        "authorization": {
+          "state": "allowed",
+          "terms": "https://video-demo.example/terms"
+        },
+        "redistributionAllowed": false,
+        "autoOutreach": false
+      },
+      "freeDeliverable": {
+        "promise": "Upload a sample drawing and receive a completeness checklist without registering.",
+        "maxIterations": 1,
+        "maxCostPerAttempt": "5",
+        "budgetCap": "60",
+        "autoScaleBudget": false,
+        "requiresRegistration": false,
+        "truthfulFraming": true,
+        "rightsAndConsent": {
+          "dataRights": "verified",
+          "contactConsent": "explicit_opt_in",
+          "evidence": "urn:example:consent:video_trial_1"
+        },
+        "motivationAxes": [
+          "loss_prevention",
+          "autonomy"
+        ]
+      },
+      "settlementModel": {
+        "kind": "direct_invoice",
+        "payer": "Small workshop owner",
+        "priceListRef": "scope://github.com/wellmanifest/opportunity-lifecycle/prices/v1",
+        "targetContribution": "60",
+        "maxCac": "39",
+        "horizonDays": 30
+      },
+      "attempts": {
+        "count": 5,
+        "campaignCost": "15",
+        "freeAttemptCost": "20",
+        "qualificationCost": "10"
+      },
+      "clientCalibration": {
+        "problemAndGapAwareness": "partial",
+        "evidenceCalibration": "unknown",
+        "verificationReadiness": "unknown",
+        "budgetAndUrgencyConfirmed": "unknown"
+      },
+      "supplyReadiness": {
+        "qualifiedMakers": [
+          {
+            "id": "workshop_alpha",
+            "availability": "confirmed",
+            "evidence": "urn:example:maker:alpha:confirmed"
+          }
+        ],
+        "requiresAlternativeMaker": false,
+        "qualityCheck": {
+          "measured": false,
+          "matchesRevision": false,
+          "evidence": null
+        }
+      },
+      "conversions": [],
+      "openGaps": [
+        "urg:example:payer_budget_unverified"
+      ]
+    },
+    {
+      "id": "expensive_portal",
+      "channel": {
+        "id": "paid_portal_points",
+        "kind": "marketplace_listing",
+        "authorization": {
+          "state": "allowed",
+          "terms": "https://portal.example/terms"
+        },
+        "redistributionAllowed": false,
+        "autoOutreach": false
+      },
+      "freeDeliverable": {
+        "promise": "Receive one scoped checklist before choosing whether to buy a full quote.",
+        "maxIterations": 1,
+        "maxCostPerAttempt": "5",
+        "budgetCap": "150",
+        "autoScaleBudget": false,
+        "requiresRegistration": true,
+        "truthfulFraming": true,
+        "rightsAndConsent": {
+          "dataRights": "verified",
+          "contactConsent": "explicit_opt_in",
+          "evidence": "urn:example:consent:portal_batch_1"
+        },
+        "motivationAxes": [
+          "opportunity"
+        ]
+      },
+      "settlementModel": {
+        "kind": "deposit_invoice",
+        "payer": "Portal buyer",
+        "priceListRef": "scope://github.com/wellmanifest/opportunity-lifecycle/prices/v1",
+        "targetContribution": "60",
+        "maxCac": "39",
+        "horizonDays": 30
+      },
+      "attempts": {
+        "count": 10,
+        "campaignCost": "103.6",
+        "freeAttemptCost": "0",
+        "qualificationCost": "0"
+      },
+      "clientCalibration": {
+        "problemAndGapAwareness": "observed",
+        "evidenceCalibration": "observed",
+        "verificationReadiness": "observed",
+        "budgetAndUrgencyConfirmed": "confirmed"
+      },
+      "supplyReadiness": {
+        "qualifiedMakers": [
+          {
+            "id": "workshop_alpha",
+            "availability": "confirmed",
+            "evidence": "urn:example:maker:alpha:confirmed"
+          }
+        ],
+        "requiresAlternativeMaker": false,
+        "qualityCheck": {
+          "measured": true,
+          "matchesRevision": true,
+          "evidence": "urn:example:qc:portal_batch_1"
+        }
+      },
+      "conversions": [
+        {
+          "id": "conv_portal_1",
+          "customerId": "cust_p1",
+          "offerRef": "urn:example:offer:brake_adjust",
+          "offerRevision": 1,
+          "providerId": "workshop_alpha",
+          "attribution": "verified",
+          "status": "paid",
+          "receipt": "urn:example:receipt:inv_201",
+          "daysToCash": 7,
+          "revenueNet": "299",
+          "costs": {
+            "fulfillment": "90",
+            "logistics": "25",
+            "humanMinutes": "30",
+            "humanRatePerHour": "120",
+            "aiCost": "5",
+            "commissionAndPaymentFee": "0",
+            "reworkReserve": "20"
+          }
+        }
+      ],
+      "openGaps": []
+    }
+  ],
+  "executionAuthorized": false
+}

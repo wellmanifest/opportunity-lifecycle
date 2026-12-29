@@ -1,0 +1,541 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wellmanifest.com/schemas/opportunity-acquisition/v1",
+  "title": "Wellmanifest Opportunity Acquisition and Settlement v1",
+  "description": "Free-value acquisition cohorts, CAC, contribution margin, client calibration, supply/quality readiness, and verified settlement receipts. Decimal numbers are strings.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "acquisitionId",
+    "revision",
+    "unit",
+    "taxBasis",
+    "cohorts",
+    "executionAuthorized"
+  ],
+  "properties": {
+    "schema": {
+      "const": "wellmanifest.opportunity-lifecycle/acquisition/v1"
+    },
+    "acquisitionId": {
+      "$ref": "#/$defs/id"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "unit": {
+      "$ref": "#/$defs/text"
+    },
+    "taxBasis": {
+      "const": "net"
+    },
+    "cohorts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "channel",
+          "freeDeliverable",
+          "settlementModel",
+          "attempts",
+          "clientCalibration",
+          "supplyReadiness",
+          "conversions",
+          "openGaps"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "channel": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "kind",
+              "authorization",
+              "redistributionAllowed",
+              "autoOutreach"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "kind": {
+                "enum": [
+                  "opt_in_inbound",
+                  "authorized_partner",
+                  "direct_inquiry",
+                  "public_demo",
+                  "marketplace_listing"
+                ]
+              },
+              "authorization": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "state",
+                  "terms"
+                ],
+                "properties": {
+                  "state": {
+                    "enum": [
+                      "allowed",
+                      "prohibited",
+                      "unknown"
+                    ]
+                  },
+                  "terms": {
+                    "oneOf": [
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "$ref": "#/$defs/reference"
+                      }
+                    ]
+                  }
+                }
+              },
+              "redistributionAllowed": {
+                "type": "boolean"
+              },
+              "autoOutreach": {
+                "const": false
+              }
+            }
+          },
+          "freeDeliverable": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "promise",
+              "maxIterations",
+              "maxCostPerAttempt",
+              "budgetCap",
+              "autoScaleBudget",
+              "requiresRegistration",
+              "truthfulFraming",
+              "rightsAndConsent",
+              "motivationAxes"
+            ],
+            "properties": {
+              "promise": {
+                "$ref": "#/$defs/text"
+              },
+              "maxIterations": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "maxCostPerAttempt": {
+                "$ref": "#/$defs/decimal"
+              },
+              "budgetCap": {
+                "$ref": "#/$defs/decimal"
+              },
+              "autoScaleBudget": {
+                "const": false
+              },
+              "requiresRegistration": {
+                "type": "boolean"
+              },
+              "truthfulFraming": {
+                "type": "boolean"
+              },
+              "rightsAndConsent": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "dataRights",
+                  "contactConsent",
+                  "evidence"
+                ],
+                "properties": {
+                  "dataRights": {
+                    "enum": [
+                      "verified",
+                      "unknown",
+                      "missing"
+                    ]
+                  },
+                  "contactConsent": {
+                    "enum": [
+                      "explicit_opt_in",
+                      "unknown",
+                      "missing"
+                    ]
+                  },
+                  "evidence": {
+                    "oneOf": [
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "$ref": "#/$defs/reference"
+                      }
+                    ]
+                  }
+                }
+              },
+              "motivationAxes": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "enum": [
+                    "loss_prevention",
+                    "assurance",
+                    "convenience",
+                    "opportunity",
+                    "autonomy",
+                    "status_identity"
+                  ]
+                }
+              }
+            }
+          },
+          "settlementModel": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kind",
+              "payer",
+              "priceListRef",
+              "targetContribution",
+              "maxCac",
+              "horizonDays"
+            ],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "deposit_invoice",
+                  "direct_invoice",
+                  "milestone_stage",
+                  "attributed_referral_percent",
+                  "subscription",
+                  "fee_for_outcome"
+                ]
+              },
+              "payer": {
+                "$ref": "#/$defs/text"
+              },
+              "priceListRef": {
+                "$ref": "#/$defs/reference"
+              },
+              "targetContribution": {
+                "$ref": "#/$defs/decimal"
+              },
+              "maxCac": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "#/$defs/decimal"
+                  }
+                ]
+              },
+              "horizonDays": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          },
+          "attempts": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "count",
+              "campaignCost",
+              "freeAttemptCost",
+              "qualificationCost"
+            ],
+            "properties": {
+              "count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "campaignCost": {
+                "$ref": "#/$defs/decimal"
+              },
+              "freeAttemptCost": {
+                "$ref": "#/$defs/decimal"
+              },
+              "qualificationCost": {
+                "$ref": "#/$defs/decimal"
+              }
+            }
+          },
+          "clientCalibration": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "problemAndGapAwareness",
+              "evidenceCalibration",
+              "verificationReadiness",
+              "budgetAndUrgencyConfirmed"
+            ],
+            "properties": {
+              "problemAndGapAwareness": {
+                "$ref": "#/$defs/calibrationAxis"
+              },
+              "evidenceCalibration": {
+                "$ref": "#/$defs/calibrationAxis"
+              },
+              "verificationReadiness": {
+                "$ref": "#/$defs/calibrationAxis"
+              },
+              "budgetAndUrgencyConfirmed": {
+                "enum": [
+                  "confirmed",
+                  "unconfirmed",
+                  "unknown"
+                ]
+              }
+            }
+          },
+          "supplyReadiness": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "qualifiedMakers",
+              "requiresAlternativeMaker",
+              "qualityCheck"
+            ],
+            "properties": {
+              "qualifiedMakers": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "availability",
+                    "evidence"
+                  ],
+                  "properties": {
+                    "id": {
+                      "$ref": "#/$defs/id"
+                    },
+                    "availability": {
+                      "enum": [
+                        "confirmed",
+                        "unknown",
+                        "unavailable"
+                      ]
+                    },
+                    "evidence": {
+                      "$ref": "#/$defs/reference"
+                    }
+                  }
+                }
+              },
+              "requiresAlternativeMaker": {
+                "type": "boolean"
+              },
+              "qualityCheck": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "measured",
+                  "matchesRevision",
+                  "evidence"
+                ],
+                "properties": {
+                  "measured": {
+                    "type": "boolean"
+                  },
+                  "matchesRevision": {
+                    "type": "boolean"
+                  },
+                  "evidence": {
+                    "oneOf": [
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "$ref": "#/$defs/reference"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "conversions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "customerId",
+                "offerRef",
+                "offerRevision",
+                "providerId",
+                "attribution",
+                "status",
+                "receipt",
+                "daysToCash",
+                "revenueNet",
+                "costs"
+              ],
+              "properties": {
+                "id": {
+                  "$ref": "#/$defs/id"
+                },
+                "customerId": {
+                  "$ref": "#/$defs/id"
+                },
+                "offerRef": {
+                  "$ref": "#/$defs/reference"
+                },
+                "offerRevision": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "providerId": {
+                  "$ref": "#/$defs/id"
+                },
+                "attribution": {
+                  "enum": [
+                    "verified",
+                    "ambiguous",
+                    "unattributed"
+                  ]
+                },
+                "status": {
+                  "enum": [
+                    "paid",
+                    "refunded",
+                    "cancelled",
+                    "demo",
+                    "pending"
+                  ]
+                },
+                "receipt": {
+                  "oneOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "$ref": "#/$defs/reference"
+                    }
+                  ]
+                },
+                "daysToCash": {
+                  "oneOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  ]
+                },
+                "revenueNet": {
+                  "oneOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "$ref": "#/$defs/decimal"
+                    }
+                  ]
+                },
+                "costs": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "fulfillment",
+                    "logistics",
+                    "humanMinutes",
+                    "humanRatePerHour",
+                    "aiCost",
+                    "commissionAndPaymentFee",
+                    "reworkReserve"
+                  ],
+                  "properties": {
+                    "fulfillment": {
+                      "$ref": "#/$defs/nullableDecimal"
+                    },
+                    "logistics": {
+                      "$ref": "#/$defs/nullableDecimal"
+                    },
+                    "humanMinutes": {
+                      "$ref": "#/$defs/nullableDecimal"
+                    },
+                    "humanRatePerHour": {
+                      "$ref": "#/$defs/nullableDecimal"
+                    },
+                    "aiCost": {
+                      "$ref": "#/$defs/nullableDecimal"
+                    },
+                    "commissionAndPaymentFee": {
+                      "$ref": "#/$defs/nullableDecimal"
+                    },
+                    "reworkReserve": {
+                      "$ref": "#/$defs/nullableDecimal"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "openGaps": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "$ref": "#/$defs/reference"
+            }
+          }
+        }
+      }
+    },
+    "executionAuthorized": {
+      "const": false
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "text": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "decimal": {
+      "type": "string",
+      "pattern": "^(?:0|[1-9][0-9]{0,14})(?:\\.[0-9]{0,5}[1-9])?$"
+    },
+    "nullableDecimal": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/decimal"
+        }
+      ]
+    },
+    "reference": {
+      "type": "string",
+      "pattern": "^(https|scope|urg|urn):\\S+$"
+    },
+    "calibrationAxis": {
+      "enum": [
+        "observed",
+        "partial",
+        "unknown",
+        "refused"
+      ]
+    }
+  }
+}
