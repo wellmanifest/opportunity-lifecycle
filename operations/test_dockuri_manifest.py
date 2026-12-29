@@ -94,9 +94,9 @@ class OpportunityLifecycleDockuriManifestTests(unittest.TestCase):
         self.assertIs(manifest["grants_execution_authority"], False)
 
         ops = manifest["operations"]
-        self.assertEqual(len(ops), 6)
-        self.assertEqual(len({op["id"] for op in ops}), 6)
-        self.assertEqual(len({op["uri"] for op in ops}), 6)
+        self.assertEqual(len(ops), 7)
+        self.assertEqual(len({op["id"] for op in ops}), 7)
+        self.assertEqual(len({op["uri"] for op in ops}), 7)
 
         for op in ops:
             self.assertTrue(op["uri"].startswith("proc://wellmanifest-opportunity-lifecycle/"))
@@ -108,7 +108,7 @@ class OpportunityLifecycleDockuriManifestTests(unittest.TestCase):
             self.assertIs(op["outputSchema"]["additionalProperties"], False)
             self.assertIs(op["outputSchema"]["properties"]["executionAuthorized"]["const"], False)
 
-    def test_all_six_runtime_refs_resolve_and_execute_on_synthetic_examples(self) -> None:
+    def test_all_seven_runtime_refs_resolve_and_execute_on_synthetic_examples(self) -> None:
         manifest = _load_strict(MANIFEST_PATH)
         by_id = {op["id"]: op for op in manifest["operations"]}
         inputs: dict[str, dict[str, Any]] = {
@@ -134,6 +134,43 @@ class OpportunityLifecycleDockuriManifestTests(unittest.TestCase):
             "summarize_opportunity_pilot": {
                 "record": _load_strict(ROOT / "examples/bicycle-pilot.json"),
             },
+            "evaluate_lead_time_cohort": {
+                "cohort_id": "cohort-smoke-r657",
+                "baseline_window": {
+                    "window_id": "w-base",
+                    "start": "2026-12-29T10:00:00Z",
+                    "end": "2026-12-29T12:00:00Z",
+                },
+                "candidate_window": {
+                    "window_id": "w-cand",
+                    "start": "2026-12-29T12:00:00Z",
+                    "end": "2026-12-29T14:00:00Z",
+                },
+                "records": [
+                    {
+                        "item_id": "item-b-1",
+                        "window_role": "baseline",
+                        "cohort_id": "cohort-smoke-r657",
+                        "criterion_version": "v1",
+                        "source_ref": "uribus:item-b-1",
+                        "stage": "CLAIMED",
+                        "claimed_at": "2026-12-29T10:10:00Z",
+                    },
+                    {
+                        "item_id": "item-c-1",
+                        "window_role": "candidate",
+                        "cohort_id": "cohort-smoke-r657",
+                        "criterion_version": "v1",
+                        "source_ref": "uribus:item-c-1",
+                        "stage": "ACCEPTED",
+                        "claimed_at": "2026-12-29T12:05:00Z",
+                        "merged_at": "2026-12-29T12:20:00Z",
+                        "accepted_at": "2026-12-29T12:40:00Z",
+                        "has_independent_acceptance": True,
+                    },
+                ],
+                "correction_ref": "corr://smoke/r657",
+            },
         }
         self.assertEqual(set(by_id), set(inputs))
 
@@ -148,6 +185,14 @@ class OpportunityLifecycleDockuriManifestTests(unittest.TestCase):
             output = target(**inputs[op_id])
             Draft202012Validator(op["outputSchema"]).validate(output)
             self.assertIs(output["executionAuthorized"], False)
+            if op_id == "evaluate_lead_time_cohort":
+                self.assertTrue(output["valid"])
+                self.assertEqual(output["comparability"], "COMPARABLE")
+                self.assertEqual(output["authority"], "advisory_only")
+                self.assertIs(output["grants_execution_authority"], False)
+                self.assertIs(output["auto_import"], False)
+                self.assertIs(output["acceptance_granted"], False)
+                self.assertEqual(output["production_gate"], "HOLD")
 
 
 if __name__ == "__main__":
