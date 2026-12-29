@@ -1,0 +1,85 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-012",
+  "summary": "Add read-only DockURI catalog manifest and synthetic invocation tests",
+  "workstream": "integration",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-012/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "operations/dockuri.json",
+    "operations/test_dockuri_manifest.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "c227ab41b72be207a0fed9317259a02138a55769",
+    "targetBranch": "main",
+    "outcome": "Declare closed, catalog-only, zero-authority DockURI manifest operations/dockuri.json binding all 6 pure opportunity-lifecycle summarize() checkers and verify every runtimeRef against its synthetic fixture and closed outputSchema.",
+    "nonGoals": [
+      "Modifying standard/*, schemas/*, examples/*, tests/*, or .governance/*.",
+      "Granting execution, auto-import, approval, ordering, payment, or production authority."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 20,
+    "budgets": {
+      "maxImplementationFiles": 2,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 1,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Place operations/dockuri.json and operations/test_dockuri_manifest.py under integration-owned operations/**, binding standard/{matrix,risk,plan,market,acquisition,pilot}_check.py:summarize with closed inputSchema/outputSchema (additionalProperties: false, executionAuthorized: const false).",
+      "components": [
+        {
+          "name": "dockuri-manifest",
+          "paths": [
+            "operations/dockuri.json",
+            "operations/test_dockuri_manifest.py"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [
+        "Add operations/dockuri.json declaring 6 proc://wellmanifest-opportunity-lifecycle/*/v1 URIs."
+      ],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "ruff check operations/test_dockuri_manifest.py",
+          "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s operations -p 'test_*.py' -v"
+        ],
+        "evidence": "Manifest validation and all 6 live synthetic invocations pass outputSchema checks with 0 skips."
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -q",
+          "PYTHONDONTWRITEBYTECODE=1 ./project/governance-check.sh"
+        ],
+        "evidence": "All 83 existing tests pass and GOV-PASS."
+      }
+    ]
+  }
+}

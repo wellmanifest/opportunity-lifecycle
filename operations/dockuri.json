@@ -1,0 +1,271 @@
+{
+  "schema": "wellmanifest.dockuri/manifest/v1",
+  "app": "wellmanifest-opportunity-lifecycle",
+  "repository": "https://github.com/wellmanifest/opportunity-lifecycle",
+  "authority": "catalog_only_no_execution_grant",
+  "grants_execution_authority": false,
+  "operations": [
+    {
+      "id": "summarize_opportunity_matrix",
+      "name": "summarize_opportunity_matrix",
+      "uri": "proc://wellmanifest-opportunity-lifecycle/summarize-matrix/v1",
+      "desc": "Validate an opportunity matrix (ol-02) and count compatible, inconsistent, and unreviewed combinations without granting authority.",
+      "effects": ["pure"],
+      "runtimeRef": "standard/matrix_check.py:summarize",
+      "tags": ["opportunity-lifecycle", "ol-02", "matrix"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["matrix"],
+        "properties": {
+          "matrix": {"type": "object"}
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema",
+          "matrixId",
+          "revision",
+          "matrixDigest",
+          "listingDigest",
+          "combinations",
+          "states",
+          "selectedByHypotheses",
+          "executionAuthorized"
+        ],
+        "properties": {
+          "schema": {"const": "wellmanifest.opportunity-lifecycle/matrix-summary/v1"},
+          "matrixId": {"type": "string"},
+          "revision": {"type": "integer", "minimum": 1},
+          "matrixDigest": {"type": "string"},
+          "listingDigest": {"type": "string"},
+          "combinations": {"type": "integer", "minimum": 0},
+          "states": {"type": "object"},
+          "selectedByHypotheses": {"type": "object"},
+          "executionAuthorized": {"const": false}
+        }
+      }
+    },
+    {
+      "id": "summarize_opportunity_risk",
+      "name": "summarize_opportunity_risk",
+      "uri": "proc://wellmanifest-opportunity-lifecycle/summarize-risk/v1",
+      "desc": "Validate a risk record (ol-03) and compute Wilson intervals, portfolio bounds, and common-cause impacts without granting authority.",
+      "effects": ["pure"],
+      "runtimeRef": "standard/risk_check.py:summarize",
+      "tags": ["opportunity-lifecycle", "ol-03", "risk"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["record"],
+        "properties": {
+          "record": {"type": "object"}
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema",
+          "riskId",
+          "revision",
+          "riskDigest",
+          "events",
+          "atLeastOneSuccess",
+          "commonCauses",
+          "options",
+          "executionAuthorized"
+        ],
+        "properties": {
+          "schema": {"const": "wellmanifest.opportunity-lifecycle/risk-summary/v1"},
+          "riskId": {"type": "string"},
+          "revision": {"type": "integer", "minimum": 1},
+          "riskDigest": {"type": "string"},
+          "events": {"type": "array"},
+          "atLeastOneSuccess": {"type": "object"},
+          "commonCauses": {"type": "array"},
+          "options": {"type": "array"},
+          "executionAuthorized": {"const": false}
+        }
+      }
+    },
+    {
+      "id": "summarize_opportunity_plan",
+      "name": "summarize_opportunity_plan",
+      "uri": "proc://wellmanifest-opportunity-lifecycle/summarize-plan/v1",
+      "desc": "Validate a staged plan (ol-04) bound to a risk record and evaluate stage gates and path options without granting authority.",
+      "effects": ["pure"],
+      "runtimeRef": "standard/plan_check.py:summarize",
+      "tags": ["opportunity-lifecycle", "ol-04", "plan"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["plan", "risk", "as_of"],
+        "properties": {
+          "plan": {"type": "object"},
+          "risk": {"type": "object"},
+          "as_of": {"type": "string"}
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema",
+          "planId",
+          "revision",
+          "planDigest",
+          "riskDigest",
+          "asOf",
+          "cash",
+          "doingNothing",
+          "paths",
+          "violations",
+          "executionAuthorized"
+        ],
+        "properties": {
+          "schema": {"const": "wellmanifest.opportunity-lifecycle/plan-summary/v1"},
+          "planId": {"type": "string"},
+          "revision": {"type": "integer", "minimum": 1},
+          "planDigest": {"type": "string"},
+          "riskDigest": {"type": "string"},
+          "asOf": {"type": "string"},
+          "cash": {"type": "object"},
+          "doingNothing": {"type": "object"},
+          "paths": {"type": "array"},
+          "violations": {"type": "array"},
+          "executionAuthorized": {"const": false}
+        }
+      }
+    },
+    {
+      "id": "summarize_opportunity_market",
+      "name": "summarize_opportunity_market",
+      "uri": "proc://wellmanifest-opportunity-lifecycle/summarize-market/v1",
+      "desc": "Validate market evidence (ol-05), demand freshness, stage ordering, and 3-arm AI uplift trials without granting authority.",
+      "effects": ["pure"],
+      "runtimeRef": "standard/market_check.py:summarize",
+      "tags": ["opportunity-lifecycle", "ol-05", "market"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["record", "as_of", "max_age"],
+        "properties": {
+          "record": {"type": "object"},
+          "as_of": {"type": "string"},
+          "max_age": {"type": "integer", "minimum": 0}
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema",
+          "marketId",
+          "revision",
+          "marketDigest",
+          "asOf",
+          "maxAgeDays",
+          "opportunities",
+          "executionAuthorized"
+        ],
+        "properties": {
+          "schema": {"const": "wellmanifest.opportunity-lifecycle/market-summary/v1"},
+          "marketId": {"type": "string"},
+          "revision": {"type": "integer", "minimum": 1},
+          "marketDigest": {"type": "string"},
+          "asOf": {"type": "string"},
+          "maxAgeDays": {"type": "integer", "minimum": 0},
+          "opportunities": {"type": "array"},
+          "executionAuthorized": {"const": false}
+        }
+      }
+    },
+    {
+      "id": "summarize_opportunity_acquisition",
+      "name": "summarize_opportunity_acquisition",
+      "uri": "proc://wellmanifest-opportunity-lifecycle/summarize-acquisition/v1",
+      "desc": "Evaluate free-value acquisition cohorts, CAC, sunk spend, break-even, net contribution, and gates (ol-06) without granting authority.",
+      "effects": ["pure"],
+      "runtimeRef": "standard/acquisition_check.py:summarize",
+      "tags": ["opportunity-lifecycle", "ol-06", "acquisition"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["record"],
+        "properties": {
+          "record": {"type": "object"}
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema",
+          "acquisitionId",
+          "revision",
+          "acquisitionDigest",
+          "unit",
+          "taxBasis",
+          "cohorts",
+          "executionAuthorized"
+        ],
+        "properties": {
+          "schema": {"const": "wellmanifest.opportunity-lifecycle/acquisition-summary/v1"},
+          "acquisitionId": {"type": "string"},
+          "revision": {"type": "integer", "minimum": 1},
+          "acquisitionDigest": {"type": "string"},
+          "unit": {"type": "string"},
+          "taxBasis": {"const": "net"},
+          "cohorts": {"type": "array"},
+          "executionAuthorized": {"const": false}
+        }
+      }
+    },
+    {
+      "id": "summarize_opportunity_pilot",
+      "name": "summarize_opportunity_pilot",
+      "uri": "proc://wellmanifest-opportunity-lifecycle/summarize-pilot/v1",
+      "desc": "Evaluate portfolio pilot outcomes separating real vs synthetic trials, independent receipts, validation, and net margin (ol-07) without granting authority.",
+      "effects": ["pure"],
+      "runtimeRef": "standard/pilot_check.py:summarize",
+      "tags": ["opportunity-lifecycle", "ol-07", "pilot"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["record"],
+        "properties": {
+          "record": {"type": "object"}
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema",
+          "pilotId",
+          "revision",
+          "pilotDigest",
+          "unit",
+          "taxBasis",
+          "portfolio",
+          "pilots",
+          "executionAuthorized"
+        ],
+        "properties": {
+          "schema": {"const": "wellmanifest.opportunity-lifecycle/pilot-summary/v1"},
+          "pilotId": {"type": "string"},
+          "revision": {"type": "integer", "minimum": 1},
+          "pilotDigest": {"type": "string"},
+          "unit": {"type": "string"},
+          "taxBasis": {"const": "net"},
+          "portfolio": {"type": "object"},
+          "pilots": {"type": "array"},
+          "executionAuthorized": {"const": false}
+        }
+      }
+    }
+  ]
+}
