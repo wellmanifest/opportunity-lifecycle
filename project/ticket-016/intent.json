@@ -1,0 +1,91 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-016",
+  "summary": "Include executionAuthorized false in compare_matched_cohorts envelope",
+  "workstream": "application",
+  "classification": {
+    "kind": "BUG",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-016/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "standard/cohort_comparison.py",
+    "tests/test_cohort_comparison.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "64c62982aad895d984d80ad07934abfc7cfe6dee",
+    "targetBranch": "main",
+    "outcome": "Include executionAuthorized: False in standard/cohort_comparison.py:compare_matched_cohorts output envelope for parity with standard/lead_time_cohort.py and operations/test_dockuri_manifest.py.",
+    "nonGoals": [
+      "Modifying operations/dockuri.json or other standard/* modules.",
+      "Granting execution, auto-import, or acceptance authority."
+    ],
+    "complexity": "XS",
+    "estimatedMinutes": 10,
+    "budgets": {
+      "maxImplementationFiles": 2,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Add executionAuthorized: False to compare_matched_cohorts returned dict and assert it in tests/test_cohort_comparison.py.",
+      "components": [
+        {
+          "name": "matched-cohort-comparison",
+          "paths": [
+            "standard/cohort_comparison.py",
+            "tests/test_cohort_comparison.py"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "ruff check standard/cohort_comparison.py tests/test_cohort_comparison.py",
+          "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p 'test_cohort_comparison.py' -v"
+        ],
+        "evidence": "All matched-cohort tests pass including executionAuthorized assertion."
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -q",
+          "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s operations -p 'test_*.py' -q"
+        ],
+        "evidence": "Full tests and operations tests pass."
+      },
+      {
+        "criterion": "AC-03",
+        "commands": [
+          "wellman check",
+          "PYTHONDONTWRITEBYTECODE=1 ./project/governance-check.sh"
+        ],
+        "evidence": "0 wellman errors and GOV-PASS."
+      }
+    ]
+  }
+}

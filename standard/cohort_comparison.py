@@ -365,6 +365,7 @@ def compare_matched_cohorts(
         **body,
         "report_digest": _canonical_sha256(body),
         "authority": "advisory_only",
+        "executionAuthorized": False,
         "grants_execution_authority": False,
         "auto_import": False,
         "acceptance_granted": False,
