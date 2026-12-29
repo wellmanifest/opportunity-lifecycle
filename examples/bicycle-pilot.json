@@ -1,0 +1,221 @@
+{
+  "schema": "wellmanifest.opportunity-lifecycle/pilot/v1",
+  "pilotId": "bicycle_portfolio_pilot_example",
+  "revision": 1,
+  "unit": "PLN",
+  "taxBasis": "net",
+  "pilots": [
+    {
+      "id": "brake_bracket_synthetic",
+      "archetype": "short_series_manufacturing",
+      "outcomeKind": "synthetic",
+      "automation": {
+        "autoOrder": false,
+        "autoPayment": false,
+        "standaloneMarketplace": false
+      },
+      "specification": {
+        "briefRef": "urn:example:brief:brake_bracket:r1",
+        "specRevision": 1,
+        "materialAndToleranceConfirmed": true,
+        "dataRightsConfirmed": true,
+        "acceptedQuoteRef": "urn:example:quote:brake_bracket:r1",
+        "acceptedQuoteRevision": 1,
+        "acceptedAt": "2026-12-24"
+      },
+      "performers": {
+        "primary": {
+          "id": "workshop_alpha",
+          "qualified": true,
+          "available": true,
+          "evidence": "urn:example:performer:alpha:ok"
+        },
+        "alternatives": [
+          {
+            "id": "workshop_beta",
+            "qualified": true,
+            "available": true,
+            "evidence": "urn:example:performer:beta:ok"
+          }
+        ],
+        "requiresAlternative": true
+      },
+      "orderIdempotency": {
+        "orderKey": "pilot-brake-bracket-syn-001",
+        "attemptCount": 2,
+        "duplicateOrdersExecuted": 0
+      },
+      "payment": {
+        "payerConfirmed": true,
+        "paidAt": "2026-12-27",
+        "receipt": "urn:example:bank:syn_001",
+        "receiptSource": "independent_bank_or_invoice",
+        "uiExecutionRef": "urn:example:ui:order_syn_001",
+        "revenueNet": "299"
+      },
+      "technicalValidation": {
+        "validatedAt": "2026-12-27",
+        "measuredDimensionsPass": true,
+        "fitAndFunctionPass": true,
+        "matchesSpecRevision": true,
+        "validatorActor": "agent:independent_qc",
+        "performerActor": "workshop_alpha",
+        "evidence": "urn:example:qc:brake_bracket_syn_001"
+      },
+      "costs": {
+        "performer": "90",
+        "logistics": "25",
+        "humanMinutes": "30",
+        "humanRatePerHour": "120",
+        "aiCost": "5",
+        "reworkCost": "20",
+        "cacAllocated": "35"
+      },
+      "repeatDemand": {
+        "observed": "expressed_interest_only",
+        "evidence": null
+      },
+      "openGaps": []
+    },
+    {
+      "id": "brake_bracket_real_hold",
+      "archetype": "short_series_manufacturing",
+      "outcomeKind": "real",
+      "automation": {
+        "autoOrder": false,
+        "autoPayment": false,
+        "standaloneMarketplace": false
+      },
+      "specification": {
+        "briefRef": "urn:example:brief:brake_bracket_real:r1",
+        "specRevision": 1,
+        "materialAndToleranceConfirmed": true,
+        "dataRightsConfirmed": true,
+        "acceptedQuoteRef": "urn:example:quote:brake_bracket_real:r1",
+        "acceptedQuoteRevision": 1,
+        "acceptedAt": "2026-12-26"
+      },
+      "performers": {
+        "primary": {
+          "id": "workshop_alpha",
+          "qualified": true,
+          "available": true,
+          "evidence": "urn:example:performer:alpha:ok"
+        },
+        "alternatives": [
+          {
+            "id": "workshop_beta",
+            "qualified": true,
+            "available": false,
+            "evidence": "urn:example:performer:beta:busy"
+          }
+        ],
+        "requiresAlternative": true
+      },
+      "orderIdempotency": {
+        "orderKey": "pilot-brake-bracket-real-001",
+        "attemptCount": 1,
+        "duplicateOrdersExecuted": 0
+      },
+      "payment": {
+        "payerConfirmed": true,
+        "paidAt": null,
+        "receipt": null,
+        "receiptSource": "none",
+        "uiExecutionRef": null,
+        "revenueNet": null
+      },
+      "technicalValidation": {
+        "validatedAt": null,
+        "measuredDimensionsPass": false,
+        "fitAndFunctionPass": false,
+        "matchesSpecRevision": false,
+        "validatorActor": null,
+        "performerActor": "workshop_alpha",
+        "evidence": null
+      },
+      "costs": {
+        "performer": "90",
+        "logistics": "25",
+        "humanMinutes": "30",
+        "humanRatePerHour": "120",
+        "aiCost": "5",
+        "reworkCost": null,
+        "cacAllocated": "35"
+      },
+      "repeatDemand": {
+        "observed": "unknown",
+        "evidence": null
+      },
+      "openGaps": [
+        "urg:example:payer_receipt_pending"
+      ]
+    },
+    {
+      "id": "office_bridge_overrun",
+      "archetype": "office_bridge_diagnostics",
+      "outcomeKind": "real",
+      "automation": {
+        "autoOrder": false,
+        "autoPayment": false,
+        "standaloneMarketplace": false
+      },
+      "specification": {
+        "briefRef": "urn:example:brief:office_bridge:r1",
+        "specRevision": 1,
+        "materialAndToleranceConfirmed": true,
+        "dataRightsConfirmed": true,
+        "acceptedQuoteRef": "urn:example:quote:office_bridge:r1",
+        "acceptedQuoteRevision": 1,
+        "acceptedAt": "2026-12-22"
+      },
+      "performers": {
+        "primary": {
+          "id": "tech_one",
+          "qualified": true,
+          "available": true,
+          "evidence": "urn:example:performer:tech_one:ok"
+        },
+        "alternatives": [],
+        "requiresAlternative": false
+      },
+      "orderIdempotency": {
+        "orderKey": "pilot-office-bridge-real-001",
+        "attemptCount": 1,
+        "duplicateOrdersExecuted": 0
+      },
+      "payment": {
+        "payerConfirmed": true,
+        "paidAt": "2026-12-26",
+        "receipt": "urn:example:bank:real_002",
+        "receiptSource": "independent_bank_or_invoice",
+        "uiExecutionRef": "urn:example:ui:order_real_002",
+        "revenueNet": "250"
+      },
+      "technicalValidation": {
+        "validatedAt": "2026-12-26",
+        "measuredDimensionsPass": true,
+        "fitAndFunctionPass": true,
+        "matchesSpecRevision": true,
+        "validatorActor": "agent:independent_qc",
+        "performerActor": "tech_one",
+        "evidence": "urn:example:qc:office_bridge_001"
+      },
+      "costs": {
+        "performer": "80",
+        "logistics": "0",
+        "humanMinutes": "60",
+        "humanRatePerHour": "120",
+        "aiCost": "5",
+        "reworkCost": "40",
+        "cacAllocated": "20"
+      },
+      "repeatDemand": {
+        "observed": "none",
+        "evidence": null
+      },
+      "openGaps": []
+    }
+  ],
+  "executionAuthorized": false
+}
