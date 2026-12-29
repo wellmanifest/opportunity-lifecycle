@@ -1,0 +1,445 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wellmanifest.com/schemas/opportunity-pilot/v1",
+  "title": "Wellmanifest Opportunity Portfolio Pilot Verification v1",
+  "description": "Portfolio pilot verification separating real vs synthetic outcomes, independent payment receipts, independent technical validation, order idempotency, partner alternatives, and exact net margin. Decimal numbers are strings.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "pilotId",
+    "revision",
+    "unit",
+    "taxBasis",
+    "pilots",
+    "executionAuthorized"
+  ],
+  "properties": {
+    "schema": {
+      "const": "wellmanifest.opportunity-lifecycle/pilot/v1"
+    },
+    "pilotId": {
+      "$ref": "#/$defs/id"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "unit": {
+      "$ref": "#/$defs/text"
+    },
+    "taxBasis": {
+      "const": "net"
+    },
+    "pilots": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "archetype",
+          "outcomeKind",
+          "automation",
+          "specification",
+          "performers",
+          "orderIdempotency",
+          "payment",
+          "technicalValidation",
+          "costs",
+          "repeatDemand",
+          "openGaps"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "archetype": {
+            "enum": [
+              "short_series_manufacturing",
+              "office_bridge_diagnostics",
+              "integrator_acceptance_dossier",
+              "accounting_exception_batch",
+              "custom_service_pilot"
+            ]
+          },
+          "outcomeKind": {
+            "enum": [
+              "real",
+              "synthetic"
+            ]
+          },
+          "automation": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "autoOrder",
+              "autoPayment",
+              "standaloneMarketplace"
+            ],
+            "properties": {
+              "autoOrder": {
+                "const": false
+              },
+              "autoPayment": {
+                "const": false
+              },
+              "standaloneMarketplace": {
+                "const": false
+              }
+            }
+          },
+          "specification": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "briefRef",
+              "specRevision",
+              "materialAndToleranceConfirmed",
+              "dataRightsConfirmed",
+              "acceptedQuoteRef",
+              "acceptedQuoteRevision",
+              "acceptedAt"
+            ],
+            "properties": {
+              "briefRef": {
+                "$ref": "#/$defs/reference"
+              },
+              "specRevision": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "materialAndToleranceConfirmed": {
+                "type": "boolean"
+              },
+              "dataRightsConfirmed": {
+                "type": "boolean"
+              },
+              "acceptedQuoteRef": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "#/$defs/reference"
+                  }
+                ]
+              },
+              "acceptedQuoteRevision": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                ]
+              },
+              "acceptedAt": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "#/$defs/date"
+                  }
+                ]
+              }
+            }
+          },
+          "performers": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "primary",
+              "alternatives",
+              "requiresAlternative"
+            ],
+            "properties": {
+              "primary": {
+                "$ref": "#/$defs/performerEntry"
+              },
+              "alternatives": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/performerEntry"
+                }
+              },
+              "requiresAlternative": {
+                "type": "boolean"
+              }
+            }
+          },
+          "orderIdempotency": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "orderKey",
+              "attemptCount",
+              "duplicateOrdersExecuted"
+            ],
+            "properties": {
+              "orderKey": {
+                "$ref": "#/$defs/text"
+              },
+              "attemptCount": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "duplicateOrdersExecuted": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          },
+          "payment": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "payerConfirmed",
+              "paidAt",
+              "receipt",
+              "receiptSource",
+              "uiExecutionRef",
+              "revenueNet"
+            ],
+            "properties": {
+              "payerConfirmed": {
+                "type": "boolean"
+              },
+              "paidAt": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "#/$defs/date"
+                  }
+                ]
+              },
+              "receipt": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "#/$defs/reference"
+                  }
+                ]
+              },
+              "receiptSource": {
+                "enum": [
+                  "independent_bank_or_invoice",
+                  "ui_demo_only",
+                  "none"
+                ]
+              },
+              "uiExecutionRef": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "#/$defs/reference"
+                  }
+                ]
+              },
+              "revenueNet": {
+                "$ref": "#/$defs/nullableDecimal"
+              }
+            }
+          },
+          "technicalValidation": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "validatedAt",
+              "measuredDimensionsPass",
+              "fitAndFunctionPass",
+              "matchesSpecRevision",
+              "validatorActor",
+              "performerActor",
+              "evidence"
+            ],
+            "properties": {
+              "validatedAt": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "#/$defs/date"
+                  }
+                ]
+              },
+              "measuredDimensionsPass": {
+                "type": "boolean"
+              },
+              "fitAndFunctionPass": {
+                "type": "boolean"
+              },
+              "matchesSpecRevision": {
+                "type": "boolean"
+              },
+              "validatorActor": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "#/$defs/text"
+                  }
+                ]
+              },
+              "performerActor": {
+                "$ref": "#/$defs/text"
+              },
+              "evidence": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "#/$defs/reference"
+                  }
+                ]
+              }
+            }
+          },
+          "costs": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "performer",
+              "logistics",
+              "humanMinutes",
+              "humanRatePerHour",
+              "aiCost",
+              "reworkCost",
+              "cacAllocated"
+            ],
+            "properties": {
+              "performer": {
+                "$ref": "#/$defs/nullableDecimal"
+              },
+              "logistics": {
+                "$ref": "#/$defs/nullableDecimal"
+              },
+              "humanMinutes": {
+                "$ref": "#/$defs/nullableDecimal"
+              },
+              "humanRatePerHour": {
+                "$ref": "#/$defs/nullableDecimal"
+              },
+              "aiCost": {
+                "$ref": "#/$defs/nullableDecimal"
+              },
+              "reworkCost": {
+                "$ref": "#/$defs/nullableDecimal"
+              },
+              "cacAllocated": {
+                "$ref": "#/$defs/nullableDecimal"
+              }
+            }
+          },
+          "repeatDemand": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "observed",
+              "evidence"
+            ],
+            "properties": {
+              "observed": {
+                "enum": [
+                  "confirmed_repeat_order",
+                  "expressed_interest_only",
+                  "none",
+                  "unknown"
+                ]
+              },
+              "evidence": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "#/$defs/reference"
+                  }
+                ]
+              }
+            }
+          },
+          "openGaps": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "$ref": "#/$defs/reference"
+            }
+          }
+        }
+      }
+    },
+    "executionAuthorized": {
+      "const": false
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "text": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "date": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "decimal": {
+      "type": "string",
+      "pattern": "^(?:0|[1-9][0-9]{0,14})(?:\\.[0-9]{0,5}[1-9])?$"
+    },
+    "nullableDecimal": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/decimal"
+        }
+      ]
+    },
+    "reference": {
+      "type": "string",
+      "pattern": "^(https|scope|urg|urn):\\S+$"
+    },
+    "performerEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "qualified",
+        "available",
+        "evidence"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "qualified": {
+          "type": "boolean"
+        },
+        "available": {
+          "type": "boolean"
+        },
+        "evidence": {
+          "$ref": "#/$defs/reference"
+        }
+      }
+    }
+  }
+}
