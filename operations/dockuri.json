@@ -390,6 +390,67 @@
           "production_gate": {"const": "HOLD"}
         }
       }
+    },
+    {
+      "id": "evaluate_scope_comparison_guard",
+      "name": "evaluate_scope_comparison_guard",
+      "uri": "proc://wellmanifest-opportunity-lifecycle/evaluate-scope-comparison-guard/v1",
+      "desc": "Evaluate cross-scope readback and cohort non-comparability, blocking invalid sums, regression claims, entity double-counting, and empty-stage extrapolation without granting authority.",
+      "effects": ["pure"],
+      "runtimeRef": "standard/scope_comparison_guard.py:evaluate_scope_comparison_guard",
+      "tags": ["opportunity-lifecycle", "scope-comparison-guard", "non-comparability", "atlas-r660"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["snapshots"],
+        "properties": {
+          "snapshots": {"type": "array", "items": {"type": "object"}},
+          "claimed_comparisons": {"type": ["array", "null"], "items": {"type": "object"}},
+          "required_stages": {"type": ["array", "null"], "items": {"type": "string"}}
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema",
+          "valid",
+          "status",
+          "snapshot_count",
+          "blocked_claim_count",
+          "allowed_claim_count",
+          "missing_stages",
+          "pairwise_compatibility",
+          "claim_evaluations",
+          "findings",
+          "report_digest",
+          "authority",
+          "grants_execution_authority",
+          "executionAuthorized",
+          "auto_import",
+          "acceptance_granted",
+          "production_gate"
+        ],
+        "properties": {
+          "schema": {"const": "wellmanifest.opportunity-lifecycle/scope-comparison-guard/v1"},
+          "valid": {"type": "boolean"},
+          "status": {"type": "string", "enum": ["SEPARATE_SCOPES_PRESERVED", "HOLD"]},
+          "snapshot_count": {"type": "integer", "minimum": 0},
+          "blocked_claim_count": {"type": "integer", "minimum": 0},
+          "allowed_claim_count": {"type": "integer", "minimum": 0},
+          "missing_stages": {"type": "array", "items": {"type": "string"}},
+          "pairwise_compatibility": {"type": "array", "items": {"type": "object"}},
+          "claim_evaluations": {"type": "array", "items": {"type": "object"}},
+          "findings": {"type": "array", "items": {"type": "string"}},
+          "report_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+          "authority": {"const": "advisory_only"},
+          "grants_execution_authority": {"const": false},
+          "executionAuthorized": {"const": false},
+          "auto_import": {"const": false},
+          "acceptance_granted": {"const": false},
+          "production_gate": {"const": "HOLD"}
+        }
+      }
     }
   ]
 }
