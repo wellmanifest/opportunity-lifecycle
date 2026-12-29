@@ -94,9 +94,9 @@ class OpportunityLifecycleDockuriManifestTests(unittest.TestCase):
         self.assertIs(manifest["grants_execution_authority"], False)
 
         ops = manifest["operations"]
-        self.assertEqual(len(ops), 7)
-        self.assertEqual(len({op["id"] for op in ops}), 7)
-        self.assertEqual(len({op["uri"] for op in ops}), 7)
+        self.assertEqual(len(ops), 8)
+        self.assertEqual(len({op["id"] for op in ops}), 8)
+        self.assertEqual(len({op["uri"] for op in ops}), 8)
 
         for op in ops:
             self.assertTrue(op["uri"].startswith("proc://wellmanifest-opportunity-lifecycle/"))
@@ -108,7 +108,7 @@ class OpportunityLifecycleDockuriManifestTests(unittest.TestCase):
             self.assertIs(op["outputSchema"]["additionalProperties"], False)
             self.assertIs(op["outputSchema"]["properties"]["executionAuthorized"]["const"], False)
 
-    def test_all_seven_runtime_refs_resolve_and_execute_on_synthetic_examples(self) -> None:
+    def test_all_eight_runtime_refs_resolve_and_execute_on_synthetic_examples(self) -> None:
         manifest = _load_strict(MANIFEST_PATH)
         by_id = {op["id"]: op for op in manifest["operations"]}
         inputs: dict[str, dict[str, Any]] = {
@@ -171,6 +171,42 @@ class OpportunityLifecycleDockuriManifestTests(unittest.TestCase):
                 ],
                 "correction_ref": "corr://smoke/r657",
             },
+            "compare_matched_cohorts": {
+                "left_window": {
+                    "window_id": "w-left-smoke",
+                    "start": "2026-12-29T10:00:00Z",
+                    "end": "2026-12-29T12:00:00Z",
+                    "records": [
+                        {
+                            "item_id": "PR-smoke-1",
+                            "repo": "wellmanifest/urg",
+                            "merged": True,
+                            "accepted": False,
+                            "assigned_to_merge_seconds": 250.5,
+                            "active_seconds": 77.0,
+                            "wait_seconds": 150.0,
+                            "merge_to_accept_seconds": None,
+                        }
+                    ],
+                },
+                "right_window": {
+                    "window_id": "w-right-smoke",
+                    "start": "2026-12-29T12:00:00Z",
+                    "end": "2026-12-29T14:00:00Z",
+                    "records": [
+                        {
+                            "item_id": "PR-smoke-1",
+                            "repo": "wellmanifest/urg",
+                            "merged": True,
+                            "accepted": False,
+                            "assigned_to_merge_seconds": 240.5,
+                            "active_seconds": 72.0,
+                            "wait_seconds": 145.0,
+                            "merge_to_accept_seconds": None,
+                        }
+                    ],
+                },
+            },
         }
         self.assertEqual(set(by_id), set(inputs))
 
@@ -188,6 +224,14 @@ class OpportunityLifecycleDockuriManifestTests(unittest.TestCase):
             if op_id == "evaluate_lead_time_cohort":
                 self.assertTrue(output["valid"])
                 self.assertEqual(output["comparability"], "COMPARABLE")
+                self.assertEqual(output["authority"], "advisory_only")
+                self.assertIs(output["grants_execution_authority"], False)
+                self.assertIs(output["auto_import"], False)
+                self.assertIs(output["acceptance_granted"], False)
+                self.assertEqual(output["production_gate"], "HOLD")
+            elif op_id == "compare_matched_cohorts":
+                self.assertTrue(output["valid"])
+                self.assertEqual(output["comparability"], "EXACT_MATCH")
                 self.assertEqual(output["authority"], "advisory_only")
                 self.assertIs(output["grants_execution_authority"], False)
                 self.assertIs(output["auto_import"], False)

@@ -1,0 +1,86 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-017",
+  "summary": "Register compare_matched_cohorts in Opportunity Lifecycle DockURI manifest",
+  "workstream": "integration",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-017/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "operations/dockuri.json",
+    "operations/test_dockuri_manifest.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "c542c07970dda65a370924d4565ba6a4c38777ed",
+    "targetBranch": "main",
+    "outcome": "Register standard/cohort_comparison.py:compare_matched_cohorts in operations/dockuri.json as the 8th pure read-only catalog operation (proc://wellmanifest-opportunity-lifecycle/compare-matched-cohorts/v1) with closed schemas and HOLD invariants, verified by operations/test_dockuri_manifest.py.",
+    "nonGoals": [
+      "Modifying standard/*, schemas/*, examples/*, tests/*, or .governance/*.",
+      "Granting execution, auto-import, approval, acceptance, or production authority."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 15,
+    "budgets": {
+      "maxImplementationFiles": 2,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 1,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Append compare_matched_cohorts to operations/dockuri.json and extend operations/test_dockuri_manifest.py to validate all 8 operations against closed Draft202012 schemas and HOLD constants.",
+      "components": [
+        {
+          "name": "dockuri-manifest",
+          "paths": [
+            "operations/dockuri.json",
+            "operations/test_dockuri_manifest.py"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [
+        "Register proc://wellmanifest-opportunity-lifecycle/compare-matched-cohorts/v1 in operations/dockuri.json."
+      ],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "ruff check operations/test_dockuri_manifest.py",
+          "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s operations -p 'test_*.py' -v"
+        ],
+        "evidence": "Manifest validation and all 8 live synthetic invocations pass closed outputSchema checks with 0 skips."
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -q",
+          "wellman check",
+          "PYTHONDONTWRITEBYTECODE=1 ./project/governance-check.sh"
+        ],
+        "evidence": "All tests pass, 0 wellman errors, and GOV-PASS."
+      }
+    ]
+  }
+}
