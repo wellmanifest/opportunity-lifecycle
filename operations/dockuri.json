@@ -330,6 +330,66 @@
           "production_gate": {"const": "HOLD"}
         }
       }
+    },
+    {
+      "id": "compare_matched_cohorts",
+      "name": "compare_matched_cohorts",
+      "uri": "proc://wellmanifest-opportunity-lifecycle/compare-matched-cohorts/v1",
+      "desc": "Compare two lifecycle measurement windows strictly across matched (repo, item_id) keys read-only without imputing missing durations or granting authority.",
+      "effects": ["pure"],
+      "runtimeRef": "standard/cohort_comparison.py:compare_matched_cohorts",
+      "tags": ["opportunity-lifecycle", "throughput", "matched-cohort", "atlas-r660"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["left_window", "right_window"],
+        "properties": {
+          "left_window": {"type": "object"},
+          "right_window": {"type": "object"},
+          "allow_overlapping_windows": {"type": "boolean"}
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema",
+          "valid",
+          "status",
+          "comparability",
+          "left_window_summary",
+          "right_window_summary",
+          "matched_comparison",
+          "findings",
+          "report_digest",
+          "authority",
+          "executionAuthorized",
+          "grants_execution_authority",
+          "auto_import",
+          "acceptance_granted",
+          "production_gate"
+        ],
+        "properties": {
+          "schema": {"const": "wellmanifest.opportunity-lifecycle/matched-cohort-comparison/v1"},
+          "valid": {"type": "boolean"},
+          "status": {"type": "string", "enum": ["COMPARED", "HOLD"]},
+          "comparability": {
+            "type": "string",
+            "enum": ["EXACT_MATCH", "PARTIAL_MATCH", "NOT_COMPARABLE"]
+          },
+          "left_window_summary": {"type": "object"},
+          "right_window_summary": {"type": "object"},
+          "matched_comparison": {"type": "object"},
+          "findings": {"type": "array", "items": {"type": "string"}},
+          "report_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+          "authority": {"const": "advisory_only"},
+          "executionAuthorized": {"const": false},
+          "grants_execution_authority": {"const": false},
+          "auto_import": {"const": false},
+          "acceptance_granted": {"const": false},
+          "production_gate": {"const": "HOLD"}
+        }
+      }
     }
   ]
 }
