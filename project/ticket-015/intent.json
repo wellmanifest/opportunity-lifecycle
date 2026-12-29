@@ -1,0 +1,93 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-015",
+  "summary": "Add read-only matched-ID cohort comparison qualifier for Atlas r6.58",
+  "workstream": "application",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-015/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "standard/cohort_comparison.py",
+    "tests/test_cohort_comparison.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "c62e93d706f8c54d86b1f55a0907a09462d1fe98",
+    "targetBranch": "main",
+    "outcome": "Add pure stdlib read-only matched-ID cohort comparison qualifier (standard/cohort_comparison.py) and unit tests (tests/test_cohort_comparison.py) enforcing non-overlapping UTC windows, common-key matching, and zero imputation of missing durations for Atlas r6.58 item 5.",
+    "nonGoals": [
+      "Modifying operations/dockuri.json or existing standard/* modules.",
+      "Imputing missing durations or granting execution/import/acceptance authority."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 20,
+    "budgets": {
+      "maxImplementationFiles": 2,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 1,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Add standalone pure stdlib standard/cohort_comparison.py and tests/test_cohort_comparison.py under application-owned paths.",
+      "components": [
+        {
+          "name": "matched-cohort-comparison",
+          "paths": [
+            "standard/cohort_comparison.py",
+            "tests/test_cohort_comparison.py"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [
+        "Expose compare_matched_cohorts in standard/cohort_comparison.py."
+      ],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "ruff check standard/cohort_comparison.py tests/test_cohort_comparison.py",
+          "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p 'test_cohort_comparison.py' -v"
+        ],
+        "evidence": "All matched-ID cohort comparison unit tests pass."
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -q",
+          "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s operations -p 'test_*.py' -q"
+        ],
+        "evidence": "All existing tests and manifest tests pass."
+      },
+      {
+        "criterion": "AC-03",
+        "commands": [
+          "wellman check",
+          "PYTHONDONTWRITEBYTECODE=1 ./project/governance-check.sh"
+        ],
+        "evidence": "0 wellman errors and GOV-PASS."
+      }
+    ]
+  }
+}
