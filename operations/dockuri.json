@@ -42,8 +42,26 @@
           "matrixDigest": {"type": "string"},
           "listingDigest": {"type": "string"},
           "combinations": {"type": "integer", "minimum": 0},
-          "states": {"type": "object"},
-          "selectedByHypotheses": {"type": "object"},
+          "states": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["compatible", "inconsistent", "unreviewed"],
+            "properties": {
+              "compatible": {"type": "integer", "minimum": 0},
+              "inconsistent": {"type": "integer", "minimum": 0},
+              "unreviewed": {"type": "integer", "minimum": 0}
+            }
+          },
+          "selectedByHypotheses": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["compatible", "inconsistent", "unreviewed"],
+            "properties": {
+              "compatible": {"type": "integer", "minimum": 0},
+              "inconsistent": {"type": "integer", "minimum": 0},
+              "unreviewed": {"type": "integer", "minimum": 0}
+            }
+          },
           "executionAuthorized": {"const": false}
         }
       }
@@ -83,10 +101,135 @@
           "riskId": {"type": "string"},
           "revision": {"type": "integer", "minimum": 1},
           "riskDigest": {"type": "string"},
-          "events": {"type": "array"},
-          "atLeastOneSuccess": {"type": "object"},
-          "commonCauses": {"type": "array"},
-          "options": {"type": "array"},
+          "events": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "kind",
+                "probability",
+                "expectedLoss",
+                "largestLoss",
+                "priorityReading"
+              ],
+              "properties": {
+                "id": {"type": "string"},
+                "kind": {"type": "string", "enum": ["success", "harm"]},
+                "probability": {
+                  "type": ["object", "null"],
+                  "additionalProperties": false,
+                  "required": ["low", "high"],
+                  "properties": {
+                    "low": {"type": "string"},
+                    "high": {"type": "string"}
+                  }
+                },
+                "expectedLoss": {
+                  "type": ["object", "null"],
+                  "additionalProperties": false,
+                  "required": ["unit", "low", "high"],
+                  "properties": {
+                    "unit": {"type": "string"},
+                    "low": {"type": "string"},
+                    "high": {"type": "string"}
+                  }
+                },
+                "largestLoss": {
+                  "type": ["object", "null"],
+                  "additionalProperties": false,
+                  "required": ["unit", "amount"],
+                  "properties": {
+                    "unit": {"type": "string"},
+                    "amount": {"type": "string"}
+                  }
+                },
+                "priorityReading": {"type": ["string", "null"]}
+              }
+            }
+          },
+          "atLeastOneSuccess": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["assumption", "probability"],
+            "properties": {
+              "assumption": {"type": "string", "enum": ["independent", "none"]},
+              "probability": {
+                "type": ["object", "null"],
+                "additionalProperties": false,
+                "required": ["low", "high"],
+                "properties": {
+                  "low": {"type": "string"},
+                  "high": {"type": "string"}
+                }
+              }
+            }
+          },
+          "commonCauses": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "lost", "remaining"],
+              "properties": {
+                "id": {"type": "string"},
+                "lost": {"type": "array", "items": {"type": "string"}},
+                "remaining": {"type": "array", "items": {"type": "string"}}
+              }
+            }
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "state",
+                "prohibitedBy",
+                "unknownConstraints",
+                "blockingGaps",
+                "events"
+              ],
+              "properties": {
+                "id": {"type": "string"},
+                "state": {
+                  "type": "string",
+                  "enum": ["prohibited", "blocked", "ready_for_review"]
+                },
+                "prohibitedBy": {"type": "array", "items": {"type": "string"}},
+                "unknownConstraints": {"type": "array", "items": {"type": "string"}},
+                "blockingGaps": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["gap", "state", "costToResolve"],
+                    "properties": {
+                      "gap": {"type": "string"},
+                      "state": {
+                        "type": "string",
+                        "enum": ["unknown", "access_denied", "partial", "contradicted"]
+                      },
+                      "costToResolve": {
+                        "type": ["object", "null"],
+                        "additionalProperties": false,
+                        "required": ["unit", "low", "high", "basis"],
+                        "properties": {
+                          "unit": {"type": "string"},
+                          "low": {"type": "string"},
+                          "high": {"type": "string"},
+                          "basis": {"type": "string"}
+                        }
+                      }
+                    }
+                  }
+                },
+                "events": {"type": "array", "items": {"type": "string"}}
+              }
+            }
+          },
           "executionAuthorized": {"const": false}
         }
       }
@@ -132,10 +275,101 @@
           "planDigest": {"type": "string"},
           "riskDigest": {"type": "string"},
           "asOf": {"type": "string"},
-          "cash": {"type": "object"},
-          "doingNothing": {"type": "object"},
-          "paths": {"type": "array"},
-          "violations": {"type": "array"},
+          "cash": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["unit", "now", "reserve"],
+            "properties": {
+              "unit": {"type": "string"},
+              "now": {"type": "string"},
+              "reserve": {"type": "string"}
+            }
+          },
+          "doingNothing": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["largestRegret"],
+            "properties": {
+              "largestRegret": {"type": "string"}
+            }
+          },
+          "paths": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "state",
+                "next",
+                "closedBy",
+                "waitingFor",
+                "withoutExit",
+                "singlePartner",
+                "outcomes",
+                "worstChange",
+                "largestRegret"
+              ],
+              "properties": {
+                "id": {"type": "string"},
+                "state": {
+                  "type": "string",
+                  "enum": ["closed", "finished", "blocked", "ready_for_review"]
+                },
+                "next": {"type": ["string", "null"]},
+                "closedBy": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["stage", "reason"],
+                    "properties": {
+                      "stage": {"type": "string"},
+                      "reason": {"type": "string"}
+                    }
+                  }
+                },
+                "waitingFor": {"type": "array", "items": {"type": "string"}},
+                "withoutExit": {"type": "array", "items": {"type": "string"}},
+                "singlePartner": {"type": "array", "items": {"type": "string"}},
+                "outcomes": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "scenario",
+                      "failsAt",
+                      "change",
+                      "lowestCash",
+                      "keepsReserve"
+                    ],
+                    "properties": {
+                      "scenario": {"type": "string"},
+                      "failsAt": {"type": ["string", "null"]},
+                      "change": {"type": ["string", "null"]},
+                      "lowestCash": {"type": ["string", "null"]},
+                      "keepsReserve": {"type": "boolean"}
+                    }
+                  }
+                },
+                "worstChange": {"type": ["string", "null"]},
+                "largestRegret": {"type": ["string", "null"]}
+              }
+            }
+          },
+          "violations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["stage", "reason"],
+              "properties": {
+                "stage": {"type": "string"},
+                "reason": {"type": "string"}
+              }
+            }
+          },
           "executionAuthorized": {"const": false}
         }
       }
@@ -178,7 +412,70 @@
           "marketDigest": {"type": "string"},
           "asOf": {"type": "string"},
           "maxAgeDays": {"type": "integer", "minimum": 0},
-          "opportunities": {"type": "array"},
+          "opportunities": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "demand",
+                "recentRequests",
+                "stages",
+                "demonstrations",
+                "competitorsSeen",
+                "aiUplift",
+                "decision"
+              ],
+              "properties": {
+                "id": {"type": "string"},
+                "demand": {
+                  "type": "string",
+                  "enum": [
+                    "paid",
+                    "accepted",
+                    "requested",
+                    "old_or_undated_request",
+                    "described",
+                    "unknown"
+                  ]
+                },
+                "recentRequests": {"type": "array", "items": {"type": "string"}},
+                "stages": {"type": "array", "items": {"type": "string"}},
+                "demonstrations": {"type": "array", "items": {"type": "string"}},
+                "competitorsSeen": {"type": ["integer", "null"], "minimum": 1},
+                "aiUplift": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["result", "cases", "costs"],
+                  "properties": {
+                    "result": {
+                      "type": "string",
+                      "enum": [
+                        "not_measured",
+                        "worse_quality",
+                        "better_in_this_trial",
+                        "not_cheaper"
+                      ]
+                    },
+                    "cases": {"type": "integer", "minimum": 0},
+                    "costs": {
+                      "type": ["object", "null"],
+                      "additionalProperties": false,
+                      "required": ["unit", "manual", "rules", "ai_with_review"],
+                      "properties": {
+                        "unit": {"type": "string"},
+                        "manual": {"type": "string"},
+                        "rules": {"type": "string"},
+                        "ai_with_review": {"type": "string"}
+                      }
+                    }
+                  }
+                },
+                "decision": {"type": "string"}
+              }
+            }
+          },
           "executionAuthorized": {"const": false}
         }
       }
@@ -219,7 +516,80 @@
           "acquisitionDigest": {"type": "string"},
           "unit": {"type": "string"},
           "taxBasis": {"const": "net"},
-          "cohorts": {"type": "array"},
+          "cohorts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "unit",
+                "status",
+                "blockingReasons",
+                "attempts",
+                "totalSpend",
+                "costPerAttempt",
+                "sunkSpend",
+                "verifiedPaidConversions",
+                "uniquePaidCustomers",
+                "excludedConversions",
+                "conversionRate",
+                "cac",
+                "averageDaysToCash",
+                "averageUnitMarginBeforeCac",
+                "realizedMarginPerCustomer",
+                "netContributionPerCustomer",
+                "minimumFloorPrice",
+                "breakEven",
+                "confirmedMakers"
+              ],
+              "properties": {
+                "id": {"type": "string"},
+                "unit": {"type": "string"},
+                "status": {
+                  "type": "string",
+                  "enum": ["blocked", "hold", "economically_admissible"]
+                },
+                "blockingReasons": {"type": "array", "items": {"type": "string"}},
+                "attempts": {"type": "integer", "minimum": 0},
+                "totalSpend": {"type": "string"},
+                "costPerAttempt": {"type": ["string", "null"]},
+                "sunkSpend": {"type": "string"},
+                "verifiedPaidConversions": {"type": "integer", "minimum": 0},
+                "uniquePaidCustomers": {"type": "integer", "minimum": 0},
+                "excludedConversions": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "ambiguousOrUnattributed",
+                    "refunded",
+                    "cancelled",
+                    "demo",
+                    "pending"
+                  ],
+                  "properties": {
+                    "ambiguousOrUnattributed": {"type": "integer", "minimum": 0},
+                    "refunded": {"type": "integer", "minimum": 0},
+                    "cancelled": {"type": "integer", "minimum": 0},
+                    "demo": {"type": "integer", "minimum": 0},
+                    "pending": {"type": "integer", "minimum": 0}
+                  }
+                },
+                "conversionRate": {"type": ["string", "null"]},
+                "cac": {"type": ["string", "null"]},
+                "averageDaysToCash": {"type": ["string", "null"]},
+                "averageUnitMarginBeforeCac": {"type": ["string", "null"]},
+                "realizedMarginPerCustomer": {"type": ["string", "null"]},
+                "netContributionPerCustomer": {"type": ["string", "null"]},
+                "minimumFloorPrice": {"type": ["string", "null"]},
+                "breakEven": {
+                  "type": "string",
+                  "enum": ["unknown", "above_break_even", "below_break_even"]
+                },
+                "confirmedMakers": {"type": "integer", "minimum": 0}
+              }
+            }
+          },
           "executionAuthorized": {"const": false}
         }
       }
@@ -261,8 +631,80 @@
           "pilotDigest": {"type": "string"},
           "unit": {"type": "string"},
           "taxBasis": {"const": "net"},
-          "portfolio": {"type": "object"},
-          "pilots": {"type": "array"},
+          "portfolio": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "realPilotsTotal",
+              "realPilotsVerified",
+              "realPilotsHold",
+              "realPilotsBlocked",
+              "syntheticPilotsTotal",
+              "syntheticPilotsVerified",
+              "syntheticPilotsIncomplete",
+              "syntheticPilotsBlocked",
+              "confirmedRepeatDemandReal",
+              "openGapsCount",
+              "hasVerifiedRealPilotWithRepeatDemand"
+            ],
+            "properties": {
+              "realPilotsTotal": {"type": "integer", "minimum": 0},
+              "realPilotsVerified": {"type": "integer", "minimum": 0},
+              "realPilotsHold": {"type": "integer", "minimum": 0},
+              "realPilotsBlocked": {"type": "integer", "minimum": 0},
+              "syntheticPilotsTotal": {"type": "integer", "minimum": 0},
+              "syntheticPilotsVerified": {"type": "integer", "minimum": 0},
+              "syntheticPilotsIncomplete": {"type": "integer", "minimum": 0},
+              "syntheticPilotsBlocked": {"type": "integer", "minimum": 0},
+              "confirmedRepeatDemandReal": {"type": "integer", "minimum": 0},
+              "openGapsCount": {"type": "integer", "minimum": 0},
+              "hasVerifiedRealPilotWithRepeatDemand": {"type": "boolean"}
+            }
+          },
+          "pilots": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "archetype",
+                "outcomeKind",
+                "unit",
+                "status",
+                "blockingReasons",
+                "daysToCash",
+                "hasIndependentReceipt",
+                "qualifiedAlternatives",
+                "totalCost",
+                "trueMargin",
+                "repeatDemand"
+              ],
+              "properties": {
+                "id": {"type": "string"},
+                "archetype": {"type": "string"},
+                "outcomeKind": {"type": "string", "enum": ["real", "synthetic"]},
+                "unit": {"type": "string"},
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "blocked",
+                    "hold",
+                    "real_pilot_verified",
+                    "synthetic_incomplete",
+                    "synthetic_verified"
+                  ]
+                },
+                "blockingReasons": {"type": "array", "items": {"type": "string"}},
+                "daysToCash": {"type": ["integer", "null"]},
+                "hasIndependentReceipt": {"type": "boolean"},
+                "qualifiedAlternatives": {"type": "integer", "minimum": 0},
+                "totalCost": {"type": ["string", "null"]},
+                "trueMargin": {"type": ["string", "null"]},
+                "repeatDemand": {"type": "string"}
+              }
+            }
+          },
           "executionAuthorized": {"const": false}
         }
       }
@@ -317,9 +759,262 @@
           },
           "cohort_id": {"type": "string"},
           "correction_ref": {"type": ["string", "null"]},
-          "baseline": {"type": "object"},
-          "candidate": {"type": "object"},
-          "before_after": {"type": "object"},
+          "baseline": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "window_id",
+              "start",
+              "end",
+              "duration_hours",
+              "item_count",
+              "wip_count",
+              "accepted_count",
+              "accepted_per_hour",
+              "stage_counts",
+              "timestamp_completeness",
+              "claimed_to_merged",
+              "merged_to_accepted",
+              "lead_time_measurement_valid",
+              "rework_rate",
+              "repeat_test_rate",
+              "waiting_bottlenecks",
+              "top_waiting_bottleneck"
+            ],
+            "properties": {
+              "window_id": {"type": ["string", "null"]},
+              "start": {"type": ["string", "null"]},
+              "end": {"type": ["string", "null"]},
+              "duration_hours": {"type": ["number", "null"]},
+              "item_count": {"type": "integer", "minimum": 0},
+              "wip_count": {"type": "integer", "minimum": 0},
+              "accepted_count": {"type": "integer", "minimum": 0},
+              "accepted_per_hour": {"type": ["number", "null"]},
+              "stage_counts": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "CREATED",
+                  "CLAIMED",
+                  "MERGED",
+                  "TESTED",
+                  "EVIDENCE_BOUND",
+                  "ACCEPTED",
+                  "UNKNOWN",
+                  "HOLD"
+                ],
+                "properties": {
+                  "CREATED": {"type": "integer", "minimum": 0},
+                  "CLAIMED": {"type": "integer", "minimum": 0},
+                  "MERGED": {"type": "integer", "minimum": 0},
+                  "TESTED": {"type": "integer", "minimum": 0},
+                  "EVIDENCE_BOUND": {"type": "integer", "minimum": 0},
+                  "ACCEPTED": {"type": "integer", "minimum": 0},
+                  "UNKNOWN": {"type": "integer", "minimum": 0},
+                  "HOLD": {"type": "integer", "minimum": 0}
+                }
+              },
+              "timestamp_completeness": {"type": ["number", "null"]},
+              "claimed_to_merged": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["n", "status", "median_seconds", "p90_seconds"],
+                "properties": {
+                  "n": {"type": "integer", "minimum": 0},
+                  "status": {"type": "string", "enum": ["MEASURED", "UNKNOWN"]},
+                  "median_seconds": {"type": ["number", "null"]},
+                  "p90_seconds": {"type": ["number", "null"]}
+                }
+              },
+              "merged_to_accepted": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["n", "status", "median_seconds", "p90_seconds"],
+                "properties": {
+                  "n": {"type": "integer", "minimum": 0},
+                  "status": {"type": "string", "enum": ["MEASURED", "UNKNOWN"]},
+                  "median_seconds": {"type": ["number", "null"]},
+                  "p90_seconds": {"type": ["number", "null"]}
+                }
+              },
+              "lead_time_measurement_valid": {"type": "boolean"},
+              "rework_rate": {"type": ["number", "null"]},
+              "repeat_test_rate": {"type": ["number", "null"]},
+              "waiting_bottlenecks": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "waiting_owner",
+                    "waiting_step",
+                    "waiting_category",
+                    "count"
+                  ],
+                  "properties": {
+                    "waiting_owner": {"type": "string"},
+                    "waiting_step": {"type": "string"},
+                    "waiting_category": {"type": "string"},
+                    "count": {"type": "integer", "minimum": 1}
+                  }
+                }
+              },
+              "top_waiting_bottleneck": {
+                "type": ["object", "null"],
+                "additionalProperties": false,
+                "required": [
+                  "waiting_owner",
+                  "waiting_step",
+                  "waiting_category",
+                  "count"
+                ],
+                "properties": {
+                  "waiting_owner": {"type": "string"},
+                  "waiting_step": {"type": "string"},
+                  "waiting_category": {"type": "string"},
+                  "count": {"type": "integer", "minimum": 1}
+                }
+              }
+            }
+          },
+          "candidate": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "window_id",
+              "start",
+              "end",
+              "duration_hours",
+              "item_count",
+              "wip_count",
+              "accepted_count",
+              "accepted_per_hour",
+              "stage_counts",
+              "timestamp_completeness",
+              "claimed_to_merged",
+              "merged_to_accepted",
+              "lead_time_measurement_valid",
+              "rework_rate",
+              "repeat_test_rate",
+              "waiting_bottlenecks",
+              "top_waiting_bottleneck"
+            ],
+            "properties": {
+              "window_id": {"type": ["string", "null"]},
+              "start": {"type": ["string", "null"]},
+              "end": {"type": ["string", "null"]},
+              "duration_hours": {"type": ["number", "null"]},
+              "item_count": {"type": "integer", "minimum": 0},
+              "wip_count": {"type": "integer", "minimum": 0},
+              "accepted_count": {"type": "integer", "minimum": 0},
+              "accepted_per_hour": {"type": ["number", "null"]},
+              "stage_counts": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "CREATED",
+                  "CLAIMED",
+                  "MERGED",
+                  "TESTED",
+                  "EVIDENCE_BOUND",
+                  "ACCEPTED",
+                  "UNKNOWN",
+                  "HOLD"
+                ],
+                "properties": {
+                  "CREATED": {"type": "integer", "minimum": 0},
+                  "CLAIMED": {"type": "integer", "minimum": 0},
+                  "MERGED": {"type": "integer", "minimum": 0},
+                  "TESTED": {"type": "integer", "minimum": 0},
+                  "EVIDENCE_BOUND": {"type": "integer", "minimum": 0},
+                  "ACCEPTED": {"type": "integer", "minimum": 0},
+                  "UNKNOWN": {"type": "integer", "minimum": 0},
+                  "HOLD": {"type": "integer", "minimum": 0}
+                }
+              },
+              "timestamp_completeness": {"type": ["number", "null"]},
+              "claimed_to_merged": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["n", "status", "median_seconds", "p90_seconds"],
+                "properties": {
+                  "n": {"type": "integer", "minimum": 0},
+                  "status": {"type": "string", "enum": ["MEASURED", "UNKNOWN"]},
+                  "median_seconds": {"type": ["number", "null"]},
+                  "p90_seconds": {"type": ["number", "null"]}
+                }
+              },
+              "merged_to_accepted": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["n", "status", "median_seconds", "p90_seconds"],
+                "properties": {
+                  "n": {"type": "integer", "minimum": 0},
+                  "status": {"type": "string", "enum": ["MEASURED", "UNKNOWN"]},
+                  "median_seconds": {"type": ["number", "null"]},
+                  "p90_seconds": {"type": ["number", "null"]}
+                }
+              },
+              "lead_time_measurement_valid": {"type": "boolean"},
+              "rework_rate": {"type": ["number", "null"]},
+              "repeat_test_rate": {"type": ["number", "null"]},
+              "waiting_bottlenecks": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "waiting_owner",
+                    "waiting_step",
+                    "waiting_category",
+                    "count"
+                  ],
+                  "properties": {
+                    "waiting_owner": {"type": "string"},
+                    "waiting_step": {"type": "string"},
+                    "waiting_category": {"type": "string"},
+                    "count": {"type": "integer", "minimum": 1}
+                  }
+                }
+              },
+              "top_waiting_bottleneck": {
+                "type": ["object", "null"],
+                "additionalProperties": false,
+                "required": [
+                  "waiting_owner",
+                  "waiting_step",
+                  "waiting_category",
+                  "count"
+                ],
+                "properties": {
+                  "waiting_owner": {"type": "string"},
+                  "waiting_step": {"type": "string"},
+                  "waiting_category": {"type": "string"},
+                  "count": {"type": "integer", "minimum": 1}
+                }
+              }
+            }
+          },
+          "before_after": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "wip_delta",
+              "accepted_delta",
+              "accepted_per_hour_delta",
+              "rework_rate_delta",
+              "claimed_to_merged_median_delta_seconds",
+              "merged_to_accepted_median_delta_seconds"
+            ],
+            "properties": {
+              "wip_delta": {"type": ["integer", "null"]},
+              "accepted_delta": {"type": ["integer", "null"]},
+              "accepted_per_hour_delta": {"type": ["number", "null"]},
+              "rework_rate_delta": {"type": ["number", "null"]},
+              "claimed_to_merged_median_delta_seconds": {"type": ["number", "null"]},
+              "merged_to_accepted_median_delta_seconds": {"type": ["number", "null"]}
+            }
+          },
           "findings": {"type": "array", "items": {"type": "string"}},
           "digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
           "authority": {"const": "advisory_only"},
@@ -377,9 +1072,265 @@
             "type": "string",
             "enum": ["EXACT_MATCH", "PARTIAL_MATCH", "NOT_COMPARABLE"]
           },
-          "left_window_summary": {"type": "object"},
-          "right_window_summary": {"type": "object"},
-          "matched_comparison": {"type": "object"},
+          "left_window_summary": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "window_id",
+              "total_items",
+              "merged_count",
+              "accepted_count",
+              "assigned_to_merge",
+              "active",
+              "wait",
+              "merge_to_accept"
+            ],
+            "properties": {
+              "window_id": {"type": "string"},
+              "total_items": {"type": "integer", "minimum": 0},
+              "merged_count": {"type": "integer", "minimum": 0},
+              "accepted_count": {"type": "integer", "minimum": 0},
+              "assigned_to_merge": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["n", "p50_seconds"],
+                "properties": {
+                  "n": {"type": "integer", "minimum": 0},
+                  "p50_seconds": {"type": ["number", "null"]}
+                }
+              },
+              "active": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["n", "p50_seconds"],
+                "properties": {
+                  "n": {"type": "integer", "minimum": 0},
+                  "p50_seconds": {"type": ["number", "null"]}
+                }
+              },
+              "wait": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["n", "p50_seconds"],
+                "properties": {
+                  "n": {"type": "integer", "minimum": 0},
+                  "p50_seconds": {"type": ["number", "null"]}
+                }
+              },
+              "merge_to_accept": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["n", "p50_seconds"],
+                "properties": {
+                  "n": {"type": "integer", "minimum": 0},
+                  "p50_seconds": {"type": ["number", "null"]}
+                }
+              }
+            }
+          },
+          "right_window_summary": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "window_id",
+              "total_items",
+              "merged_count",
+              "accepted_count",
+              "assigned_to_merge",
+              "active",
+              "wait",
+              "merge_to_accept"
+            ],
+            "properties": {
+              "window_id": {"type": "string"},
+              "total_items": {"type": "integer", "minimum": 0},
+              "merged_count": {"type": "integer", "minimum": 0},
+              "accepted_count": {"type": "integer", "minimum": 0},
+              "assigned_to_merge": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["n", "p50_seconds"],
+                "properties": {
+                  "n": {"type": "integer", "minimum": 0},
+                  "p50_seconds": {"type": ["number", "null"]}
+                }
+              },
+              "active": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["n", "p50_seconds"],
+                "properties": {
+                  "n": {"type": "integer", "minimum": 0},
+                  "p50_seconds": {"type": ["number", "null"]}
+                }
+              },
+              "wait": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["n", "p50_seconds"],
+                "properties": {
+                  "n": {"type": "integer", "minimum": 0},
+                  "p50_seconds": {"type": ["number", "null"]}
+                }
+              },
+              "merge_to_accept": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["n", "p50_seconds"],
+                "properties": {
+                  "n": {"type": "integer", "minimum": 0},
+                  "p50_seconds": {"type": ["number", "null"]}
+                }
+              }
+            }
+          },
+          "matched_comparison": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "matched_count",
+              "left_only_count",
+              "right_only_count",
+              "matched_keys",
+              "left_matched",
+              "right_matched",
+              "deltas"
+            ],
+            "properties": {
+              "matched_count": {"type": "integer", "minimum": 0},
+              "left_only_count": {"type": "integer", "minimum": 0},
+              "right_only_count": {"type": "integer", "minimum": 0},
+              "matched_keys": {"type": "array", "items": {"type": "string"}},
+              "left_matched": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "total_items",
+                  "merged_count",
+                  "accepted_count",
+                  "assigned_to_merge",
+                  "active",
+                  "wait",
+                  "merge_to_accept"
+                ],
+                "properties": {
+                  "total_items": {"type": "integer", "minimum": 0},
+                  "merged_count": {"type": "integer", "minimum": 0},
+                  "accepted_count": {"type": "integer", "minimum": 0},
+                  "assigned_to_merge": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["n", "p50_seconds"],
+                    "properties": {
+                      "n": {"type": "integer", "minimum": 0},
+                      "p50_seconds": {"type": ["number", "null"]}
+                    }
+                  },
+                  "active": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["n", "p50_seconds"],
+                    "properties": {
+                      "n": {"type": "integer", "minimum": 0},
+                      "p50_seconds": {"type": ["number", "null"]}
+                    }
+                  },
+                  "wait": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["n", "p50_seconds"],
+                    "properties": {
+                      "n": {"type": "integer", "minimum": 0},
+                      "p50_seconds": {"type": ["number", "null"]}
+                    }
+                  },
+                  "merge_to_accept": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["n", "p50_seconds"],
+                    "properties": {
+                      "n": {"type": "integer", "minimum": 0},
+                      "p50_seconds": {"type": ["number", "null"]}
+                    }
+                  }
+                }
+              },
+              "right_matched": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "total_items",
+                  "merged_count",
+                  "accepted_count",
+                  "assigned_to_merge",
+                  "active",
+                  "wait",
+                  "merge_to_accept"
+                ],
+                "properties": {
+                  "total_items": {"type": "integer", "minimum": 0},
+                  "merged_count": {"type": "integer", "minimum": 0},
+                  "accepted_count": {"type": "integer", "minimum": 0},
+                  "assigned_to_merge": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["n", "p50_seconds"],
+                    "properties": {
+                      "n": {"type": "integer", "minimum": 0},
+                      "p50_seconds": {"type": ["number", "null"]}
+                    }
+                  },
+                  "active": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["n", "p50_seconds"],
+                    "properties": {
+                      "n": {"type": "integer", "minimum": 0},
+                      "p50_seconds": {"type": ["number", "null"]}
+                    }
+                  },
+                  "wait": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["n", "p50_seconds"],
+                    "properties": {
+                      "n": {"type": "integer", "minimum": 0},
+                      "p50_seconds": {"type": ["number", "null"]}
+                    }
+                  },
+                  "merge_to_accept": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["n", "p50_seconds"],
+                    "properties": {
+                      "n": {"type": "integer", "minimum": 0},
+                      "p50_seconds": {"type": ["number", "null"]}
+                    }
+                  }
+                }
+              },
+              "deltas": {
+                "type": ["object", "null"],
+                "additionalProperties": false,
+                "required": [
+                  "merged_count_delta",
+                  "accepted_count_delta",
+                  "assigned_to_merge_p50_delta_seconds",
+                  "active_p50_delta_seconds",
+                  "wait_p50_delta_seconds",
+                  "merge_to_accept_p50_delta_seconds"
+                ],
+                "properties": {
+                  "merged_count_delta": {"type": "integer"},
+                  "accepted_count_delta": {"type": "integer"},
+                  "assigned_to_merge_p50_delta_seconds": {"type": ["number", "null"]},
+                  "active_p50_delta_seconds": {"type": ["number", "null"]},
+                  "wait_p50_delta_seconds": {"type": ["number", "null"]},
+                  "merge_to_accept_p50_delta_seconds": {"type": ["number", "null"]}
+                }
+              }
+            }
+          },
           "findings": {"type": "array", "items": {"type": "string"}},
           "report_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
           "authority": {"const": "advisory_only"},
@@ -439,8 +1390,41 @@
           "blocked_claim_count": {"type": "integer", "minimum": 0},
           "allowed_claim_count": {"type": "integer", "minimum": 0},
           "missing_stages": {"type": "array", "items": {"type": "string"}},
-          "pairwise_compatibility": {"type": "array", "items": {"type": "object"}},
-          "claim_evaluations": {"type": "array", "items": {"type": "object"}},
+          "pairwise_compatibility": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "left_snapshot_id",
+                "right_snapshot_id",
+                "comparable_for_regression",
+                "summable_without_overlap",
+                "blocking_reasons"
+              ],
+              "properties": {
+                "left_snapshot_id": {"type": "string"},
+                "right_snapshot_id": {"type": "string"},
+                "comparable_for_regression": {"type": "boolean"},
+                "summable_without_overlap": {"type": "boolean"},
+                "blocking_reasons": {"type": "array", "items": {"type": "string"}}
+              }
+            }
+          },
+          "claim_evaluations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["claim_id", "kind", "allowed", "blocking_reasons"],
+              "properties": {
+                "claim_id": {"type": "string"},
+                "kind": {"type": ["string", "null"]},
+                "allowed": {"type": "boolean"},
+                "blocking_reasons": {"type": "array", "items": {"type": "string"}}
+              }
+            }
+          },
           "findings": {"type": "array", "items": {"type": "string"}},
           "report_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
           "authority": {"const": "advisory_only"},
