@@ -1,0 +1,85 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-020",
+  "summary": "Recursively close all nested outputSchemas in DockURI manifest and add CI closure guard",
+  "workstream": "integration",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-020/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "operations/dockuri.json",
+    "operations/test_dockuri_manifest.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "61c917a8ad6072a9494b309d369f40cc7333b982",
+    "targetBranch": "main",
+    "outcome": "Recursively close all 22 open nested outputSchema fields across all 9 operations in operations/dockuri.json with zero $ref/$defs and add permanent recursive-closure plus populated-branch/forged-key regression tests in operations/test_dockuri_manifest.py.",
+    "nonGoals": [
+      "Modifying standard/* or tests/*.",
+      "Introducing $ref, $recursiveRef, or $dynamicRef in operations/dockuri.json.",
+      "Granting execution, approval, auto-import, or publication authority."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 20,
+    "budgets": {
+      "maxImplementationFiles": 2,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Close all nested objects and untyped arrays inline in operations/dockuri.json using zero-$ref Draft 2020-12 schemas matching standard/*.py return dicts, and enforce recursive closure and zero-$ref invariants in operations/test_dockuri_manifest.py.",
+      "components": [
+        {
+          "name": "dockuri-manifest",
+          "paths": [
+            "operations/dockuri.json",
+            "operations/test_dockuri_manifest.py"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s operations -p 'test_*.py' -v"
+        ],
+        "evidence": "All 9 outputSchemas are recursively closed with zero $ref keys, live synthetic and populated branch outputs validate, and forged nested keys are rejected."
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "ruff check operations/test_dockuri_manifest.py",
+          "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -q",
+          "PYTHONDONTWRITEBYTECODE=1 wellman check",
+          "PYTHONDONTWRITEBYTECODE=1 ./project/governance-check.sh --actor agent"
+        ],
+        "evidence": "Zero ruff errors, full unit test suite passes, wellman 0 errors, and GOV-PASS."
+      }
+    ]
+  }
+}

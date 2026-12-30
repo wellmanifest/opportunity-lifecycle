@@ -286,6 +286,261 @@ class OpportunityLifecycleDockuriManifestTests(unittest.TestCase):
                 self.assertIs(output["acceptance_granted"], False)
                 self.assertEqual(output["production_gate"], "HOLD")
 
+    def test_all_output_schemas_are_recursively_closed(self) -> None:
+        manifest = _load_strict(MANIFEST_PATH)
+        issues: list[str] = []
+        forbidden_ref_keys = ("$ref", "$recursiveRef", "$dynamicRef")
+
+        def _scan(schema: Any, path: str) -> None:
+            if not isinstance(schema, dict):
+                return
+            for ref_key in forbidden_ref_keys:
+                if ref_key in schema:
+                    issues.append(f"{path}: forbidden {ref_key} for CoTutorial repo-registry compatibility")
+            raw_type = schema.get("type")
+            if isinstance(raw_type, list):
+                types = [t for t in raw_type if isinstance(t, str)]
+            elif isinstance(raw_type, str):
+                types = [raw_type]
+            else:
+                types = []
+            if "object" in types:
+                additional = schema.get("additionalProperties")
+                typed_map = isinstance(additional, dict) and bool(additional.get("type"))
+                if additional is not False and not typed_map:
+                    issues.append(f"{path}: open object additionalProperties={additional!r}")
+                for prop_name, prop_schema in (schema.get("properties") or {}).items():
+                    _scan(prop_schema, f"{path}.properties.{prop_name}")
+                if isinstance(additional, dict):
+                    _scan(additional, f"{path}.additionalProperties")
+            if "array" in types:
+                items = schema.get("items")
+                if not isinstance(items, dict):
+                    issues.append(f"{path}: array missing items schema")
+                else:
+                    _scan(items, f"{path}.items")
+            for branch_key in ("anyOf", "oneOf", "allOf"):
+                for idx, branch in enumerate(schema.get(branch_key) or []):
+                    _scan(branch, f"{path}.{branch_key}[{idx}]")
+
+        for op in manifest["operations"]:
+            Draft202012Validator.check_schema(op["outputSchema"])
+            _scan(op["outputSchema"], f"{op['id']}.outputSchema")
+
+        self.assertEqual(issues, [])
+
+    def test_nested_populated_branches_and_forged_nested_keys_are_enforced(self) -> None:
+        manifest = _load_strict(MANIFEST_PATH)
+        by_id = {op["id"]: op for op in manifest["operations"]}
+
+        # Matrix forged nested key
+        matrix_mod = _load_module("standard/matrix_check.py")
+        matrix_out = matrix_mod.summarize(_load_strict(ROOT / "examples/bicycle-service.json"))
+        matrix_validator = Draft202012Validator(by_id["summarize_opportunity_matrix"]["outputSchema"])
+        matrix_validator.validate(matrix_out)
+        self.assertFalse(
+            matrix_validator.is_valid({**matrix_out, "states": {**matrix_out["states"], "extra": 1}})
+        )
+
+        # Risk forged nested key
+        risk_mod = _load_module("standard/risk_check.py")
+        risk_out = risk_mod.summarize(_load_strict(ROOT / "examples/bicycle-risk.json"))
+        risk_validator = Draft202012Validator(by_id["summarize_opportunity_risk"]["outputSchema"])
+        risk_validator.validate(risk_out)
+        self.assertFalse(
+            risk_validator.is_valid(
+                {**risk_out, "atLeastOneSuccess": {**risk_out["atLeastOneSuccess"], "extra": True}}
+            )
+        )
+
+        # Lead-time populated waiting_bottlenecks + top_waiting_bottleneck + forged nested key
+        lt_mod = _load_module("standard/lead_time_cohort.py")
+        lt_out = lt_mod.evaluate_lead_time_cohort(
+            cohort_id="cohort-waiting-test",
+            baseline_window={
+                "window_id": "w-base",
+                "start": "2026-12-29T10:00:00Z",
+                "end": "2026-12-29T12:00:00Z",
+            },
+            candidate_window={
+                "window_id": "w-cand",
+                "start": "2026-12-29T12:00:00Z",
+                "end": "2026-12-29T14:00:00Z",
+            },
+            records=[
+                {
+                    "item_id": "item-b-1",
+                    "window_role": "baseline",
+                    "cohort_id": "cohort-waiting-test",
+                    "criterion_version": "v1",
+                    "source_ref": "uribus:item-b-1",
+                    "stage": "HOLD",
+                    "claimed_at": "2026-12-29T10:10:00Z",
+                    "waiting_owner": "owner:review",
+                    "waiting_step": "independent_review",
+                    "waiting_category": "owner_review",
+                },
+                {
+                    "item_id": "item-c-1",
+                    "window_role": "candidate",
+                    "cohort_id": "cohort-waiting-test",
+                    "criterion_version": "v1",
+                    "source_ref": "uribus:item-c-1",
+                    "stage": "ACCEPTED",
+                    "claimed_at": "2026-12-29T12:05:00Z",
+                    "merged_at": "2026-12-29T12:20:00Z",
+                    "accepted_at": "2026-12-29T12:40:00Z",
+                    "has_independent_acceptance": True,
+                },
+            ],
+        )
+        self.assertIsNotNone(lt_out["baseline"]["top_waiting_bottleneck"])
+        lt_validator = Draft202012Validator(by_id["evaluate_lead_time_cohort"]["outputSchema"])
+        lt_validator.validate(lt_out)
+        self.assertFalse(
+            lt_validator.is_valid(
+                {
+                    **lt_out,
+                    "baseline": {
+                        **lt_out["baseline"],
+                        "stage_counts": {**lt_out["baseline"]["stage_counts"], "EXTRA": 1},
+                    },
+                }
+            )
+        )
+
+        # Matched cohorts disjoint keys (deltas: None) + forged nested key on matched output
+        mc_mod = _load_module("standard/cohort_comparison.py")
+        mc_validator = Draft202012Validator(by_id["compare_matched_cohorts"]["outputSchema"])
+        mc_disjoint = mc_mod.compare_matched_cohorts(
+            left_window={
+                "window_id": "w-l",
+                "start": "2026-12-29T10:00:00Z",
+                "end": "2026-12-29T12:00:00Z",
+                "records": [
+                    {
+                        "item_id": "PR-1",
+                        "repo": "wellmanifest/urg",
+                        "merged": True,
+                        "accepted": False,
+                        "assigned_to_merge_seconds": 100.0,
+                        "active_seconds": 50.0,
+                        "wait_seconds": 50.0,
+                        "merge_to_accept_seconds": None,
+                    }
+                ],
+            },
+            right_window={
+                "window_id": "w-r",
+                "start": "2026-12-29T12:00:00Z",
+                "end": "2026-12-29T14:00:00Z",
+                "records": [
+                    {
+                        "item_id": "PR-2",
+                        "repo": "wellmanifest/urg",
+                        "merged": True,
+                        "accepted": False,
+                        "assigned_to_merge_seconds": 120.0,
+                        "active_seconds": 60.0,
+                        "wait_seconds": 60.0,
+                        "merge_to_accept_seconds": None,
+                    }
+                ],
+            },
+        )
+        self.assertEqual(mc_disjoint["status"], "HOLD")
+        self.assertIsNone(mc_disjoint["matched_comparison"]["deltas"])
+        mc_validator.validate(mc_disjoint)
+        mc_matched = mc_mod.compare_matched_cohorts(
+            left_window={
+                "window_id": "w-l",
+                "start": "2026-12-29T10:00:00Z",
+                "end": "2026-12-29T12:00:00Z",
+                "records": [
+                    {
+                        "item_id": "PR-1",
+                        "repo": "wellmanifest/urg",
+                        "merged": True,
+                        "accepted": False,
+                        "assigned_to_merge_seconds": 100.0,
+                        "active_seconds": 50.0,
+                        "wait_seconds": 50.0,
+                        "merge_to_accept_seconds": None,
+                    }
+                ],
+            },
+            right_window={
+                "window_id": "w-r",
+                "start": "2026-12-29T12:00:00Z",
+                "end": "2026-12-29T14:00:00Z",
+                "records": [
+                    {
+                        "item_id": "PR-1",
+                        "repo": "wellmanifest/urg",
+                        "merged": True,
+                        "accepted": False,
+                        "assigned_to_merge_seconds": 90.0,
+                        "active_seconds": 45.0,
+                        "wait_seconds": 45.0,
+                        "merge_to_accept_seconds": None,
+                    }
+                ],
+            },
+        )
+        mc_validator.validate(mc_matched)
+        self.assertFalse(
+            mc_validator.is_valid(
+                {
+                    **mc_matched,
+                    "matched_comparison": {
+                        **mc_matched["matched_comparison"],
+                        "deltas": {**mc_matched["matched_comparison"]["deltas"], "extra": 0},
+                    },
+                }
+            )
+        )
+
+        # Scope comparison guard populated claim_evaluations + forged nested key
+        scg_mod = _load_module("standard/scope_comparison_guard.py")
+        scg_validator = Draft202012Validator(by_id["evaluate_scope_comparison_guard"]["outputSchema"])
+        scg_out = scg_mod.evaluate_scope_comparison_guard(
+            snapshots=[
+                {
+                    "snapshot_id": "s1",
+                    "scope_kind": "canonical_native",
+                    "metric_unit": "criteria",
+                    "numerator": 14,
+                    "denominator": 564,
+                },
+                {
+                    "snapshot_id": "s2",
+                    "scope_kind": "expanded_multi_repo",
+                    "metric_unit": "criteria",
+                    "numerator": 29,
+                    "denominator": 564,
+                },
+            ],
+            claimed_comparisons=[
+                {
+                    "claim_id": "c1",
+                    "kind": "sum",
+                    "left_snapshot_id": "s1",
+                    "right_snapshot_id": "s2",
+                }
+            ],
+        )
+        self.assertEqual(len(scg_out["claim_evaluations"]), 1)
+        self.assertFalse(scg_out["claim_evaluations"][0]["allowed"])
+        scg_validator.validate(scg_out)
+        self.assertFalse(
+            scg_validator.is_valid(
+                {
+                    **scg_out,
+                    "claim_evaluations": [{**scg_out["claim_evaluations"][0], "extra": True}],
+                }
+            )
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
