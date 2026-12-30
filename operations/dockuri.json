@@ -10,15 +10,36 @@
       "name": "summarize_opportunity_matrix",
       "uri": "proc://wellmanifest-opportunity-lifecycle/summarize-matrix/v1",
       "desc": "Validate an opportunity matrix (ol-02) and count compatible, inconsistent, and unreviewed combinations without granting authority.",
-      "effects": ["pure"],
+      "effects": [
+        "pure"
+      ],
       "runtimeRef": "standard/matrix_check.py:summarize",
-      "tags": ["opportunity-lifecycle", "ol-02", "matrix"],
+      "tags": [
+        "opportunity-lifecycle",
+        "ol-02",
+        "matrix"
+      ],
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["matrix"],
+        "required": [
+          "matrix"
+        ],
         "properties": {
-          "matrix": {"type": "object"}
+          "matrix": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "number",
+                "integer",
+                "boolean",
+                "null",
+                "array",
+                "object"
+              ]
+            }
+          }
         }
       },
       "outputSchema": {
@@ -36,33 +57,75 @@
           "executionAuthorized"
         ],
         "properties": {
-          "schema": {"const": "wellmanifest.opportunity-lifecycle/matrix-summary/v1"},
-          "matrixId": {"type": "string"},
-          "revision": {"type": "integer", "minimum": 1},
-          "matrixDigest": {"type": "string"},
-          "listingDigest": {"type": "string"},
-          "combinations": {"type": "integer", "minimum": 0},
+          "schema": {
+            "const": "wellmanifest.opportunity-lifecycle/matrix-summary/v1"
+          },
+          "matrixId": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "matrixDigest": {
+            "type": "string"
+          },
+          "listingDigest": {
+            "type": "string"
+          },
+          "combinations": {
+            "type": "integer",
+            "minimum": 0
+          },
           "states": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["compatible", "inconsistent", "unreviewed"],
+            "required": [
+              "compatible",
+              "inconsistent",
+              "unreviewed"
+            ],
             "properties": {
-              "compatible": {"type": "integer", "minimum": 0},
-              "inconsistent": {"type": "integer", "minimum": 0},
-              "unreviewed": {"type": "integer", "minimum": 0}
+              "compatible": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "inconsistent": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "unreviewed": {
+                "type": "integer",
+                "minimum": 0
+              }
             }
           },
           "selectedByHypotheses": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["compatible", "inconsistent", "unreviewed"],
+            "required": [
+              "compatible",
+              "inconsistent",
+              "unreviewed"
+            ],
             "properties": {
-              "compatible": {"type": "integer", "minimum": 0},
-              "inconsistent": {"type": "integer", "minimum": 0},
-              "unreviewed": {"type": "integer", "minimum": 0}
+              "compatible": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "inconsistent": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "unreviewed": {
+                "type": "integer",
+                "minimum": 0
+              }
             }
           },
-          "executionAuthorized": {"const": false}
+          "executionAuthorized": {
+            "const": false
+          }
         }
       }
     },
@@ -71,15 +134,36 @@
       "name": "summarize_opportunity_risk",
       "uri": "proc://wellmanifest-opportunity-lifecycle/summarize-risk/v1",
       "desc": "Validate a risk record (ol-03) and compute Wilson intervals, portfolio bounds, and common-cause impacts without granting authority.",
-      "effects": ["pure"],
+      "effects": [
+        "pure"
+      ],
       "runtimeRef": "standard/risk_check.py:summarize",
-      "tags": ["opportunity-lifecycle", "ol-03", "risk"],
+      "tags": [
+        "opportunity-lifecycle",
+        "ol-03",
+        "risk"
+      ],
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["record"],
+        "required": [
+          "record"
+        ],
         "properties": {
-          "record": {"type": "object"}
+          "record": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "number",
+                "integer",
+                "boolean",
+                "null",
+                "array",
+                "object"
+              ]
+            }
+          }
         }
       },
       "outputSchema": {
@@ -97,10 +181,19 @@
           "executionAuthorized"
         ],
         "properties": {
-          "schema": {"const": "wellmanifest.opportunity-lifecycle/risk-summary/v1"},
-          "riskId": {"type": "string"},
-          "revision": {"type": "integer", "minimum": 1},
-          "riskDigest": {"type": "string"},
+          "schema": {
+            "const": "wellmanifest.opportunity-lifecycle/risk-summary/v1"
+          },
+          "riskId": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "riskDigest": {
+            "type": "string"
+          },
           "events": {
             "type": "array",
             "items": {
@@ -115,53 +208,118 @@
                 "priorityReading"
               ],
               "properties": {
-                "id": {"type": "string"},
-                "kind": {"type": "string", "enum": ["success", "harm"]},
+                "id": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "success",
+                    "harm"
+                  ]
+                },
                 "probability": {
-                  "type": ["object", "null"],
+                  "type": [
+                    "object",
+                    "null"
+                  ],
                   "additionalProperties": false,
-                  "required": ["low", "high"],
+                  "required": [
+                    "low",
+                    "high"
+                  ],
                   "properties": {
-                    "low": {"type": "string"},
-                    "high": {"type": "string"}
+                    "low": {
+                      "type": "string"
+                    },
+                    "high": {
+                      "type": "string"
+                    }
                   }
                 },
                 "expectedLoss": {
-                  "type": ["object", "null"],
+                  "type": [
+                    "object",
+                    "null"
+                  ],
                   "additionalProperties": false,
-                  "required": ["unit", "low", "high"],
+                  "required": [
+                    "unit",
+                    "low",
+                    "high"
+                  ],
                   "properties": {
-                    "unit": {"type": "string"},
-                    "low": {"type": "string"},
-                    "high": {"type": "string"}
+                    "unit": {
+                      "type": "string"
+                    },
+                    "low": {
+                      "type": "string"
+                    },
+                    "high": {
+                      "type": "string"
+                    }
                   }
                 },
                 "largestLoss": {
-                  "type": ["object", "null"],
+                  "type": [
+                    "object",
+                    "null"
+                  ],
                   "additionalProperties": false,
-                  "required": ["unit", "amount"],
+                  "required": [
+                    "unit",
+                    "amount"
+                  ],
                   "properties": {
-                    "unit": {"type": "string"},
-                    "amount": {"type": "string"}
+                    "unit": {
+                      "type": "string"
+                    },
+                    "amount": {
+                      "type": "string"
+                    }
                   }
                 },
-                "priorityReading": {"type": ["string", "null"]}
+                "priorityReading": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
               }
             }
           },
           "atLeastOneSuccess": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["assumption", "probability"],
+            "required": [
+              "assumption",
+              "probability"
+            ],
             "properties": {
-              "assumption": {"type": "string", "enum": ["independent", "none"]},
+              "assumption": {
+                "type": "string",
+                "enum": [
+                  "independent",
+                  "none"
+                ]
+              },
               "probability": {
-                "type": ["object", "null"],
+                "type": [
+                  "object",
+                  "null"
+                ],
                 "additionalProperties": false,
-                "required": ["low", "high"],
+                "required": [
+                  "low",
+                  "high"
+                ],
                 "properties": {
-                  "low": {"type": "string"},
-                  "high": {"type": "string"}
+                  "low": {
+                    "type": "string"
+                  },
+                  "high": {
+                    "type": "string"
+                  }
                 }
               }
             }
@@ -171,11 +329,27 @@
             "items": {
               "type": "object",
               "additionalProperties": false,
-              "required": ["id", "lost", "remaining"],
+              "required": [
+                "id",
+                "lost",
+                "remaining"
+              ],
               "properties": {
-                "id": {"type": "string"},
-                "lost": {"type": "array", "items": {"type": "string"}},
-                "remaining": {"type": "array", "items": {"type": "string"}}
+                "id": {
+                  "type": "string"
+                },
+                "lost": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "remaining": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
               }
             }
           },
@@ -193,44 +367,94 @@
                 "events"
               ],
               "properties": {
-                "id": {"type": "string"},
+                "id": {
+                  "type": "string"
+                },
                 "state": {
                   "type": "string",
-                  "enum": ["prohibited", "blocked", "ready_for_review"]
+                  "enum": [
+                    "prohibited",
+                    "blocked",
+                    "ready_for_review"
+                  ]
                 },
-                "prohibitedBy": {"type": "array", "items": {"type": "string"}},
-                "unknownConstraints": {"type": "array", "items": {"type": "string"}},
+                "prohibitedBy": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "unknownConstraints": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
                 "blockingGaps": {
                   "type": "array",
                   "items": {
                     "type": "object",
                     "additionalProperties": false,
-                    "required": ["gap", "state", "costToResolve"],
+                    "required": [
+                      "gap",
+                      "state",
+                      "costToResolve"
+                    ],
                     "properties": {
-                      "gap": {"type": "string"},
+                      "gap": {
+                        "type": "string"
+                      },
                       "state": {
                         "type": "string",
-                        "enum": ["unknown", "access_denied", "partial", "contradicted"]
+                        "enum": [
+                          "unknown",
+                          "access_denied",
+                          "partial",
+                          "contradicted"
+                        ]
                       },
                       "costToResolve": {
-                        "type": ["object", "null"],
+                        "type": [
+                          "object",
+                          "null"
+                        ],
                         "additionalProperties": false,
-                        "required": ["unit", "low", "high", "basis"],
+                        "required": [
+                          "unit",
+                          "low",
+                          "high",
+                          "basis"
+                        ],
                         "properties": {
-                          "unit": {"type": "string"},
-                          "low": {"type": "string"},
-                          "high": {"type": "string"},
-                          "basis": {"type": "string"}
+                          "unit": {
+                            "type": "string"
+                          },
+                          "low": {
+                            "type": "string"
+                          },
+                          "high": {
+                            "type": "string"
+                          },
+                          "basis": {
+                            "type": "string"
+                          }
                         }
                       }
                     }
                   }
                 },
-                "events": {"type": "array", "items": {"type": "string"}}
+                "events": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
               }
             }
           },
-          "executionAuthorized": {"const": false}
+          "executionAuthorized": {
+            "const": false
+          }
         }
       }
     },
@@ -239,17 +463,55 @@
       "name": "summarize_opportunity_plan",
       "uri": "proc://wellmanifest-opportunity-lifecycle/summarize-plan/v1",
       "desc": "Validate a staged plan (ol-04) bound to a risk record and evaluate stage gates and path options without granting authority.",
-      "effects": ["pure"],
+      "effects": [
+        "pure"
+      ],
       "runtimeRef": "standard/plan_check.py:summarize",
-      "tags": ["opportunity-lifecycle", "ol-04", "plan"],
+      "tags": [
+        "opportunity-lifecycle",
+        "ol-04",
+        "plan"
+      ],
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["plan", "risk", "as_of"],
+        "required": [
+          "plan",
+          "risk",
+          "as_of"
+        ],
         "properties": {
-          "plan": {"type": "object"},
-          "risk": {"type": "object"},
-          "as_of": {"type": "string"}
+          "plan": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "number",
+                "integer",
+                "boolean",
+                "null",
+                "array",
+                "object"
+              ]
+            }
+          },
+          "risk": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "number",
+                "integer",
+                "boolean",
+                "null",
+                "array",
+                "object"
+              ]
+            }
+          },
+          "as_of": {
+            "type": "string"
+          }
         }
       },
       "outputSchema": {
@@ -269,28 +531,55 @@
           "executionAuthorized"
         ],
         "properties": {
-          "schema": {"const": "wellmanifest.opportunity-lifecycle/plan-summary/v1"},
-          "planId": {"type": "string"},
-          "revision": {"type": "integer", "minimum": 1},
-          "planDigest": {"type": "string"},
-          "riskDigest": {"type": "string"},
-          "asOf": {"type": "string"},
+          "schema": {
+            "const": "wellmanifest.opportunity-lifecycle/plan-summary/v1"
+          },
+          "planId": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "planDigest": {
+            "type": "string"
+          },
+          "riskDigest": {
+            "type": "string"
+          },
+          "asOf": {
+            "type": "string"
+          },
           "cash": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["unit", "now", "reserve"],
+            "required": [
+              "unit",
+              "now",
+              "reserve"
+            ],
             "properties": {
-              "unit": {"type": "string"},
-              "now": {"type": "string"},
-              "reserve": {"type": "string"}
+              "unit": {
+                "type": "string"
+              },
+              "now": {
+                "type": "string"
+              },
+              "reserve": {
+                "type": "string"
+              }
             }
           },
           "doingNothing": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["largestRegret"],
+            "required": [
+              "largestRegret"
+            ],
             "properties": {
-              "largestRegret": {"type": "string"}
+              "largestRegret": {
+                "type": "string"
+              }
             }
           },
           "paths": {
@@ -311,27 +600,61 @@
                 "largestRegret"
               ],
               "properties": {
-                "id": {"type": "string"},
+                "id": {
+                  "type": "string"
+                },
                 "state": {
                   "type": "string",
-                  "enum": ["closed", "finished", "blocked", "ready_for_review"]
+                  "enum": [
+                    "closed",
+                    "finished",
+                    "blocked",
+                    "ready_for_review"
+                  ]
                 },
-                "next": {"type": ["string", "null"]},
+                "next": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
                 "closedBy": {
                   "type": "array",
                   "items": {
                     "type": "object",
                     "additionalProperties": false,
-                    "required": ["stage", "reason"],
+                    "required": [
+                      "stage",
+                      "reason"
+                    ],
                     "properties": {
-                      "stage": {"type": "string"},
-                      "reason": {"type": "string"}
+                      "stage": {
+                        "type": "string"
+                      },
+                      "reason": {
+                        "type": "string"
+                      }
                     }
                   }
                 },
-                "waitingFor": {"type": "array", "items": {"type": "string"}},
-                "withoutExit": {"type": "array", "items": {"type": "string"}},
-                "singlePartner": {"type": "array", "items": {"type": "string"}},
+                "waitingFor": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "withoutExit": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "singlePartner": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
                 "outcomes": {
                   "type": "array",
                   "items": {
@@ -345,16 +668,45 @@
                       "keepsReserve"
                     ],
                     "properties": {
-                      "scenario": {"type": "string"},
-                      "failsAt": {"type": ["string", "null"]},
-                      "change": {"type": ["string", "null"]},
-                      "lowestCash": {"type": ["string", "null"]},
-                      "keepsReserve": {"type": "boolean"}
+                      "scenario": {
+                        "type": "string"
+                      },
+                      "failsAt": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "change": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "lowestCash": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "keepsReserve": {
+                        "type": "boolean"
+                      }
                     }
                   }
                 },
-                "worstChange": {"type": ["string", "null"]},
-                "largestRegret": {"type": ["string", "null"]}
+                "worstChange": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "largestRegret": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
               }
             }
           },
@@ -363,14 +715,23 @@
             "items": {
               "type": "object",
               "additionalProperties": false,
-              "required": ["stage", "reason"],
+              "required": [
+                "stage",
+                "reason"
+              ],
               "properties": {
-                "stage": {"type": "string"},
-                "reason": {"type": "string"}
+                "stage": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
               }
             }
           },
-          "executionAuthorized": {"const": false}
+          "executionAuthorized": {
+            "const": false
+          }
         }
       }
     },
@@ -379,17 +740,45 @@
       "name": "summarize_opportunity_market",
       "uri": "proc://wellmanifest-opportunity-lifecycle/summarize-market/v1",
       "desc": "Validate market evidence (ol-05), demand freshness, stage ordering, and 3-arm AI uplift trials without granting authority.",
-      "effects": ["pure"],
+      "effects": [
+        "pure"
+      ],
       "runtimeRef": "standard/market_check.py:summarize",
-      "tags": ["opportunity-lifecycle", "ol-05", "market"],
+      "tags": [
+        "opportunity-lifecycle",
+        "ol-05",
+        "market"
+      ],
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["record", "as_of", "max_age"],
+        "required": [
+          "record",
+          "as_of",
+          "max_age"
+        ],
         "properties": {
-          "record": {"type": "object"},
-          "as_of": {"type": "string"},
-          "max_age": {"type": "integer", "minimum": 0}
+          "record": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "number",
+                "integer",
+                "boolean",
+                "null",
+                "array",
+                "object"
+              ]
+            }
+          },
+          "as_of": {
+            "type": "string"
+          },
+          "max_age": {
+            "type": "integer",
+            "minimum": 0
+          }
         }
       },
       "outputSchema": {
@@ -406,12 +795,26 @@
           "executionAuthorized"
         ],
         "properties": {
-          "schema": {"const": "wellmanifest.opportunity-lifecycle/market-summary/v1"},
-          "marketId": {"type": "string"},
-          "revision": {"type": "integer", "minimum": 1},
-          "marketDigest": {"type": "string"},
-          "asOf": {"type": "string"},
-          "maxAgeDays": {"type": "integer", "minimum": 0},
+          "schema": {
+            "const": "wellmanifest.opportunity-lifecycle/market-summary/v1"
+          },
+          "marketId": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "marketDigest": {
+            "type": "string"
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "maxAgeDays": {
+            "type": "integer",
+            "minimum": 0
+          },
           "opportunities": {
             "type": "array",
             "items": {
@@ -428,7 +831,9 @@
                 "decision"
               ],
               "properties": {
-                "id": {"type": "string"},
+                "id": {
+                  "type": "string"
+                },
                 "demand": {
                   "type": "string",
                   "enum": [
@@ -440,14 +845,39 @@
                     "unknown"
                   ]
                 },
-                "recentRequests": {"type": "array", "items": {"type": "string"}},
-                "stages": {"type": "array", "items": {"type": "string"}},
-                "demonstrations": {"type": "array", "items": {"type": "string"}},
-                "competitorsSeen": {"type": ["integer", "null"], "minimum": 1},
+                "recentRequests": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "stages": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "demonstrations": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "competitorsSeen": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 1
+                },
                 "aiUplift": {
                   "type": "object",
                   "additionalProperties": false,
-                  "required": ["result", "cases", "costs"],
+                  "required": [
+                    "result",
+                    "cases",
+                    "costs"
+                  ],
                   "properties": {
                     "result": {
                       "type": "string",
@@ -458,25 +888,48 @@
                         "not_cheaper"
                       ]
                     },
-                    "cases": {"type": "integer", "minimum": 0},
+                    "cases": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
                     "costs": {
-                      "type": ["object", "null"],
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "additionalProperties": false,
-                      "required": ["unit", "manual", "rules", "ai_with_review"],
+                      "required": [
+                        "unit",
+                        "manual",
+                        "rules",
+                        "ai_with_review"
+                      ],
                       "properties": {
-                        "unit": {"type": "string"},
-                        "manual": {"type": "string"},
-                        "rules": {"type": "string"},
-                        "ai_with_review": {"type": "string"}
+                        "unit": {
+                          "type": "string"
+                        },
+                        "manual": {
+                          "type": "string"
+                        },
+                        "rules": {
+                          "type": "string"
+                        },
+                        "ai_with_review": {
+                          "type": "string"
+                        }
                       }
                     }
                   }
                 },
-                "decision": {"type": "string"}
+                "decision": {
+                  "type": "string"
+                }
               }
             }
           },
-          "executionAuthorized": {"const": false}
+          "executionAuthorized": {
+            "const": false
+          }
         }
       }
     },
@@ -485,15 +938,36 @@
       "name": "summarize_opportunity_acquisition",
       "uri": "proc://wellmanifest-opportunity-lifecycle/summarize-acquisition/v1",
       "desc": "Evaluate free-value acquisition cohorts, CAC, sunk spend, break-even, net contribution, and gates (ol-06) without granting authority.",
-      "effects": ["pure"],
+      "effects": [
+        "pure"
+      ],
       "runtimeRef": "standard/acquisition_check.py:summarize",
-      "tags": ["opportunity-lifecycle", "ol-06", "acquisition"],
+      "tags": [
+        "opportunity-lifecycle",
+        "ol-06",
+        "acquisition"
+      ],
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["record"],
+        "required": [
+          "record"
+        ],
         "properties": {
-          "record": {"type": "object"}
+          "record": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "number",
+                "integer",
+                "boolean",
+                "null",
+                "array",
+                "object"
+              ]
+            }
+          }
         }
       },
       "outputSchema": {
@@ -510,12 +984,25 @@
           "executionAuthorized"
         ],
         "properties": {
-          "schema": {"const": "wellmanifest.opportunity-lifecycle/acquisition-summary/v1"},
-          "acquisitionId": {"type": "string"},
-          "revision": {"type": "integer", "minimum": 1},
-          "acquisitionDigest": {"type": "string"},
-          "unit": {"type": "string"},
-          "taxBasis": {"const": "net"},
+          "schema": {
+            "const": "wellmanifest.opportunity-lifecycle/acquisition-summary/v1"
+          },
+          "acquisitionId": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "acquisitionDigest": {
+            "type": "string"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "taxBasis": {
+            "const": "net"
+          },
           "cohorts": {
             "type": "array",
             "items": {
@@ -544,19 +1031,50 @@
                 "confirmedMakers"
               ],
               "properties": {
-                "id": {"type": "string"},
-                "unit": {"type": "string"},
+                "id": {
+                  "type": "string"
+                },
+                "unit": {
+                  "type": "string"
+                },
                 "status": {
                   "type": "string",
-                  "enum": ["blocked", "hold", "economically_admissible"]
+                  "enum": [
+                    "blocked",
+                    "hold",
+                    "economically_admissible"
+                  ]
                 },
-                "blockingReasons": {"type": "array", "items": {"type": "string"}},
-                "attempts": {"type": "integer", "minimum": 0},
-                "totalSpend": {"type": "string"},
-                "costPerAttempt": {"type": ["string", "null"]},
-                "sunkSpend": {"type": "string"},
-                "verifiedPaidConversions": {"type": "integer", "minimum": 0},
-                "uniquePaidCustomers": {"type": "integer", "minimum": 0},
+                "blockingReasons": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "attempts": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "totalSpend": {
+                  "type": "string"
+                },
+                "costPerAttempt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "sunkSpend": {
+                  "type": "string"
+                },
+                "verifiedPaidConversions": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "uniquePaidCustomers": {
+                  "type": "integer",
+                  "minimum": 0
+                },
                 "excludedConversions": {
                   "type": "object",
                   "additionalProperties": false,
@@ -568,29 +1086,88 @@
                     "pending"
                   ],
                   "properties": {
-                    "ambiguousOrUnattributed": {"type": "integer", "minimum": 0},
-                    "refunded": {"type": "integer", "minimum": 0},
-                    "cancelled": {"type": "integer", "minimum": 0},
-                    "demo": {"type": "integer", "minimum": 0},
-                    "pending": {"type": "integer", "minimum": 0}
+                    "ambiguousOrUnattributed": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "refunded": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "cancelled": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "demo": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "pending": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
                   }
                 },
-                "conversionRate": {"type": ["string", "null"]},
-                "cac": {"type": ["string", "null"]},
-                "averageDaysToCash": {"type": ["string", "null"]},
-                "averageUnitMarginBeforeCac": {"type": ["string", "null"]},
-                "realizedMarginPerCustomer": {"type": ["string", "null"]},
-                "netContributionPerCustomer": {"type": ["string", "null"]},
-                "minimumFloorPrice": {"type": ["string", "null"]},
+                "conversionRate": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "cac": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "averageDaysToCash": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "averageUnitMarginBeforeCac": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "realizedMarginPerCustomer": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "netContributionPerCustomer": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "minimumFloorPrice": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
                 "breakEven": {
                   "type": "string",
-                  "enum": ["unknown", "above_break_even", "below_break_even"]
+                  "enum": [
+                    "unknown",
+                    "above_break_even",
+                    "below_break_even"
+                  ]
                 },
-                "confirmedMakers": {"type": "integer", "minimum": 0}
+                "confirmedMakers": {
+                  "type": "integer",
+                  "minimum": 0
+                }
               }
             }
           },
-          "executionAuthorized": {"const": false}
+          "executionAuthorized": {
+            "const": false
+          }
         }
       }
     },
@@ -599,15 +1176,36 @@
       "name": "summarize_opportunity_pilot",
       "uri": "proc://wellmanifest-opportunity-lifecycle/summarize-pilot/v1",
       "desc": "Evaluate portfolio pilot outcomes separating real vs synthetic trials, independent receipts, validation, and net margin (ol-07) without granting authority.",
-      "effects": ["pure"],
+      "effects": [
+        "pure"
+      ],
       "runtimeRef": "standard/pilot_check.py:summarize",
-      "tags": ["opportunity-lifecycle", "ol-07", "pilot"],
+      "tags": [
+        "opportunity-lifecycle",
+        "ol-07",
+        "pilot"
+      ],
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["record"],
+        "required": [
+          "record"
+        ],
         "properties": {
-          "record": {"type": "object"}
+          "record": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "number",
+                "integer",
+                "boolean",
+                "null",
+                "array",
+                "object"
+              ]
+            }
+          }
         }
       },
       "outputSchema": {
@@ -625,12 +1223,25 @@
           "executionAuthorized"
         ],
         "properties": {
-          "schema": {"const": "wellmanifest.opportunity-lifecycle/pilot-summary/v1"},
-          "pilotId": {"type": "string"},
-          "revision": {"type": "integer", "minimum": 1},
-          "pilotDigest": {"type": "string"},
-          "unit": {"type": "string"},
-          "taxBasis": {"const": "net"},
+          "schema": {
+            "const": "wellmanifest.opportunity-lifecycle/pilot-summary/v1"
+          },
+          "pilotId": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "pilotDigest": {
+            "type": "string"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "taxBasis": {
+            "const": "net"
+          },
           "portfolio": {
             "type": "object",
             "additionalProperties": false,
@@ -648,17 +1259,49 @@
               "hasVerifiedRealPilotWithRepeatDemand"
             ],
             "properties": {
-              "realPilotsTotal": {"type": "integer", "minimum": 0},
-              "realPilotsVerified": {"type": "integer", "minimum": 0},
-              "realPilotsHold": {"type": "integer", "minimum": 0},
-              "realPilotsBlocked": {"type": "integer", "minimum": 0},
-              "syntheticPilotsTotal": {"type": "integer", "minimum": 0},
-              "syntheticPilotsVerified": {"type": "integer", "minimum": 0},
-              "syntheticPilotsIncomplete": {"type": "integer", "minimum": 0},
-              "syntheticPilotsBlocked": {"type": "integer", "minimum": 0},
-              "confirmedRepeatDemandReal": {"type": "integer", "minimum": 0},
-              "openGapsCount": {"type": "integer", "minimum": 0},
-              "hasVerifiedRealPilotWithRepeatDemand": {"type": "boolean"}
+              "realPilotsTotal": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "realPilotsVerified": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "realPilotsHold": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "realPilotsBlocked": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "syntheticPilotsTotal": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "syntheticPilotsVerified": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "syntheticPilotsIncomplete": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "syntheticPilotsBlocked": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "confirmedRepeatDemandReal": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "openGapsCount": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "hasVerifiedRealPilotWithRepeatDemand": {
+                "type": "boolean"
+              }
             }
           },
           "pilots": {
@@ -681,10 +1324,22 @@
                 "repeatDemand"
               ],
               "properties": {
-                "id": {"type": "string"},
-                "archetype": {"type": "string"},
-                "outcomeKind": {"type": "string", "enum": ["real", "synthetic"]},
-                "unit": {"type": "string"},
+                "id": {
+                  "type": "string"
+                },
+                "archetype": {
+                  "type": "string"
+                },
+                "outcomeKind": {
+                  "type": "string",
+                  "enum": [
+                    "real",
+                    "synthetic"
+                  ]
+                },
+                "unit": {
+                  "type": "string"
+                },
                 "status": {
                   "type": "string",
                   "enum": [
@@ -695,17 +1350,46 @@
                     "synthetic_verified"
                   ]
                 },
-                "blockingReasons": {"type": "array", "items": {"type": "string"}},
-                "daysToCash": {"type": ["integer", "null"]},
-                "hasIndependentReceipt": {"type": "boolean"},
-                "qualifiedAlternatives": {"type": "integer", "minimum": 0},
-                "totalCost": {"type": ["string", "null"]},
-                "trueMargin": {"type": ["string", "null"]},
-                "repeatDemand": {"type": "string"}
+                "blockingReasons": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "daysToCash": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "hasIndependentReceipt": {
+                  "type": "boolean"
+                },
+                "qualifiedAlternatives": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "totalCost": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "trueMargin": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "repeatDemand": {
+                  "type": "string"
+                }
               }
             }
           },
-          "executionAuthorized": {"const": false}
+          "executionAuthorized": {
+            "const": false
+          }
         }
       }
     },
@@ -714,19 +1398,80 @@
       "name": "evaluate_lead_time_cohort",
       "uri": "proc://wellmanifest-opportunity-lifecycle/evaluate-lead-time-cohort/v1",
       "desc": "Evaluate same-cohort before/after lead-time distributions and waiting-owner bottlenecks read-only without timestamp imputation or execution authority.",
-      "effects": ["pure"],
+      "effects": [
+        "pure"
+      ],
       "runtimeRef": "standard/lead_time_cohort.py:evaluate_lead_time_cohort",
-      "tags": ["opportunity-lifecycle", "throughput", "lead-time-cohort", "atlas-r657"],
+      "tags": [
+        "opportunity-lifecycle",
+        "throughput",
+        "lead-time-cohort",
+        "atlas-r657"
+      ],
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["cohort_id", "baseline_window", "candidate_window", "records"],
+        "required": [
+          "cohort_id",
+          "baseline_window",
+          "candidate_window",
+          "records"
+        ],
         "properties": {
-          "cohort_id": {"type": "string"},
-          "baseline_window": {"type": "object"},
-          "candidate_window": {"type": "object"},
-          "records": {"type": "array", "items": {"type": "object"}},
-          "correction_ref": {"type": ["string", "null"]}
+          "cohort_id": {
+            "type": "string"
+          },
+          "baseline_window": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "number",
+                "integer",
+                "boolean",
+                "null",
+                "array",
+                "object"
+              ]
+            }
+          },
+          "candidate_window": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "number",
+                "integer",
+                "boolean",
+                "null",
+                "array",
+                "object"
+              ]
+            }
+          },
+          "records": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": {
+                "type": [
+                  "string",
+                  "number",
+                  "integer",
+                  "boolean",
+                  "null",
+                  "array",
+                  "object"
+                ]
+              }
+            }
+          },
+          "correction_ref": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
         }
       },
       "outputSchema": {
@@ -751,14 +1496,29 @@
           "production_gate"
         ],
         "properties": {
-          "schema": {"const": "wellmanifest.opportunity-lifecycle/lead-time-cohort/v1"},
-          "valid": {"type": "boolean"},
+          "schema": {
+            "const": "wellmanifest.opportunity-lifecycle/lead-time-cohort/v1"
+          },
+          "valid": {
+            "type": "boolean"
+          },
           "comparability": {
             "type": "string",
-            "enum": ["COMPARABLE", "NOT_COMPARABLE", "UNKNOWN"]
+            "enum": [
+              "COMPARABLE",
+              "NOT_COMPARABLE",
+              "UNKNOWN"
+            ]
           },
-          "cohort_id": {"type": "string"},
-          "correction_ref": {"type": ["string", "null"]},
+          "cohort_id": {
+            "type": "string"
+          },
+          "correction_ref": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "baseline": {
             "type": "object",
             "additionalProperties": false,
@@ -782,14 +1542,48 @@
               "top_waiting_bottleneck"
             ],
             "properties": {
-              "window_id": {"type": ["string", "null"]},
-              "start": {"type": ["string", "null"]},
-              "end": {"type": ["string", "null"]},
-              "duration_hours": {"type": ["number", "null"]},
-              "item_count": {"type": "integer", "minimum": 0},
-              "wip_count": {"type": "integer", "minimum": 0},
-              "accepted_count": {"type": "integer", "minimum": 0},
-              "accepted_per_hour": {"type": ["number", "null"]},
+              "window_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "start": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "end": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "duration_hours": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "item_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "wip_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "accepted_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "accepted_per_hour": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
               "stage_counts": {
                 "type": "object",
                 "additionalProperties": false,
@@ -804,42 +1598,131 @@
                   "HOLD"
                 ],
                 "properties": {
-                  "CREATED": {"type": "integer", "minimum": 0},
-                  "CLAIMED": {"type": "integer", "minimum": 0},
-                  "MERGED": {"type": "integer", "minimum": 0},
-                  "TESTED": {"type": "integer", "minimum": 0},
-                  "EVIDENCE_BOUND": {"type": "integer", "minimum": 0},
-                  "ACCEPTED": {"type": "integer", "minimum": 0},
-                  "UNKNOWN": {"type": "integer", "minimum": 0},
-                  "HOLD": {"type": "integer", "minimum": 0}
+                  "CREATED": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "CLAIMED": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "MERGED": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "TESTED": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "EVIDENCE_BOUND": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "ACCEPTED": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "UNKNOWN": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "HOLD": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
                 }
               },
-              "timestamp_completeness": {"type": ["number", "null"]},
+              "timestamp_completeness": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
               "claimed_to_merged": {
                 "type": "object",
                 "additionalProperties": false,
-                "required": ["n", "status", "median_seconds", "p90_seconds"],
+                "required": [
+                  "n",
+                  "status",
+                  "median_seconds",
+                  "p90_seconds"
+                ],
                 "properties": {
-                  "n": {"type": "integer", "minimum": 0},
-                  "status": {"type": "string", "enum": ["MEASURED", "UNKNOWN"]},
-                  "median_seconds": {"type": ["number", "null"]},
-                  "p90_seconds": {"type": ["number", "null"]}
+                  "n": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "MEASURED",
+                      "UNKNOWN"
+                    ]
+                  },
+                  "median_seconds": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "p90_seconds": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  }
                 }
               },
               "merged_to_accepted": {
                 "type": "object",
                 "additionalProperties": false,
-                "required": ["n", "status", "median_seconds", "p90_seconds"],
+                "required": [
+                  "n",
+                  "status",
+                  "median_seconds",
+                  "p90_seconds"
+                ],
                 "properties": {
-                  "n": {"type": "integer", "minimum": 0},
-                  "status": {"type": "string", "enum": ["MEASURED", "UNKNOWN"]},
-                  "median_seconds": {"type": ["number", "null"]},
-                  "p90_seconds": {"type": ["number", "null"]}
+                  "n": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "MEASURED",
+                      "UNKNOWN"
+                    ]
+                  },
+                  "median_seconds": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "p90_seconds": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  }
                 }
               },
-              "lead_time_measurement_valid": {"type": "boolean"},
-              "rework_rate": {"type": ["number", "null"]},
-              "repeat_test_rate": {"type": ["number", "null"]},
+              "lead_time_measurement_valid": {
+                "type": "boolean"
+              },
+              "rework_rate": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "repeat_test_rate": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
               "waiting_bottlenecks": {
                 "type": "array",
                 "items": {
@@ -852,15 +1735,27 @@
                     "count"
                   ],
                   "properties": {
-                    "waiting_owner": {"type": "string"},
-                    "waiting_step": {"type": "string"},
-                    "waiting_category": {"type": "string"},
-                    "count": {"type": "integer", "minimum": 1}
+                    "waiting_owner": {
+                      "type": "string"
+                    },
+                    "waiting_step": {
+                      "type": "string"
+                    },
+                    "waiting_category": {
+                      "type": "string"
+                    },
+                    "count": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
                   }
                 }
               },
               "top_waiting_bottleneck": {
-                "type": ["object", "null"],
+                "type": [
+                  "object",
+                  "null"
+                ],
                 "additionalProperties": false,
                 "required": [
                   "waiting_owner",
@@ -869,10 +1764,19 @@
                   "count"
                 ],
                 "properties": {
-                  "waiting_owner": {"type": "string"},
-                  "waiting_step": {"type": "string"},
-                  "waiting_category": {"type": "string"},
-                  "count": {"type": "integer", "minimum": 1}
+                  "waiting_owner": {
+                    "type": "string"
+                  },
+                  "waiting_step": {
+                    "type": "string"
+                  },
+                  "waiting_category": {
+                    "type": "string"
+                  },
+                  "count": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
                 }
               }
             }
@@ -900,14 +1804,48 @@
               "top_waiting_bottleneck"
             ],
             "properties": {
-              "window_id": {"type": ["string", "null"]},
-              "start": {"type": ["string", "null"]},
-              "end": {"type": ["string", "null"]},
-              "duration_hours": {"type": ["number", "null"]},
-              "item_count": {"type": "integer", "minimum": 0},
-              "wip_count": {"type": "integer", "minimum": 0},
-              "accepted_count": {"type": "integer", "minimum": 0},
-              "accepted_per_hour": {"type": ["number", "null"]},
+              "window_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "start": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "end": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "duration_hours": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "item_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "wip_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "accepted_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "accepted_per_hour": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
               "stage_counts": {
                 "type": "object",
                 "additionalProperties": false,
@@ -922,42 +1860,131 @@
                   "HOLD"
                 ],
                 "properties": {
-                  "CREATED": {"type": "integer", "minimum": 0},
-                  "CLAIMED": {"type": "integer", "minimum": 0},
-                  "MERGED": {"type": "integer", "minimum": 0},
-                  "TESTED": {"type": "integer", "minimum": 0},
-                  "EVIDENCE_BOUND": {"type": "integer", "minimum": 0},
-                  "ACCEPTED": {"type": "integer", "minimum": 0},
-                  "UNKNOWN": {"type": "integer", "minimum": 0},
-                  "HOLD": {"type": "integer", "minimum": 0}
+                  "CREATED": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "CLAIMED": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "MERGED": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "TESTED": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "EVIDENCE_BOUND": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "ACCEPTED": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "UNKNOWN": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "HOLD": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
                 }
               },
-              "timestamp_completeness": {"type": ["number", "null"]},
+              "timestamp_completeness": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
               "claimed_to_merged": {
                 "type": "object",
                 "additionalProperties": false,
-                "required": ["n", "status", "median_seconds", "p90_seconds"],
+                "required": [
+                  "n",
+                  "status",
+                  "median_seconds",
+                  "p90_seconds"
+                ],
                 "properties": {
-                  "n": {"type": "integer", "minimum": 0},
-                  "status": {"type": "string", "enum": ["MEASURED", "UNKNOWN"]},
-                  "median_seconds": {"type": ["number", "null"]},
-                  "p90_seconds": {"type": ["number", "null"]}
+                  "n": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "MEASURED",
+                      "UNKNOWN"
+                    ]
+                  },
+                  "median_seconds": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "p90_seconds": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  }
                 }
               },
               "merged_to_accepted": {
                 "type": "object",
                 "additionalProperties": false,
-                "required": ["n", "status", "median_seconds", "p90_seconds"],
+                "required": [
+                  "n",
+                  "status",
+                  "median_seconds",
+                  "p90_seconds"
+                ],
                 "properties": {
-                  "n": {"type": "integer", "minimum": 0},
-                  "status": {"type": "string", "enum": ["MEASURED", "UNKNOWN"]},
-                  "median_seconds": {"type": ["number", "null"]},
-                  "p90_seconds": {"type": ["number", "null"]}
+                  "n": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "MEASURED",
+                      "UNKNOWN"
+                    ]
+                  },
+                  "median_seconds": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "p90_seconds": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  }
                 }
               },
-              "lead_time_measurement_valid": {"type": "boolean"},
-              "rework_rate": {"type": ["number", "null"]},
-              "repeat_test_rate": {"type": ["number", "null"]},
+              "lead_time_measurement_valid": {
+                "type": "boolean"
+              },
+              "rework_rate": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "repeat_test_rate": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
               "waiting_bottlenecks": {
                 "type": "array",
                 "items": {
@@ -970,15 +1997,27 @@
                     "count"
                   ],
                   "properties": {
-                    "waiting_owner": {"type": "string"},
-                    "waiting_step": {"type": "string"},
-                    "waiting_category": {"type": "string"},
-                    "count": {"type": "integer", "minimum": 1}
+                    "waiting_owner": {
+                      "type": "string"
+                    },
+                    "waiting_step": {
+                      "type": "string"
+                    },
+                    "waiting_category": {
+                      "type": "string"
+                    },
+                    "count": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
                   }
                 }
               },
               "top_waiting_bottleneck": {
-                "type": ["object", "null"],
+                "type": [
+                  "object",
+                  "null"
+                ],
                 "additionalProperties": false,
                 "required": [
                   "waiting_owner",
@@ -987,10 +2026,19 @@
                   "count"
                 ],
                 "properties": {
-                  "waiting_owner": {"type": "string"},
-                  "waiting_step": {"type": "string"},
-                  "waiting_category": {"type": "string"},
-                  "count": {"type": "integer", "minimum": 1}
+                  "waiting_owner": {
+                    "type": "string"
+                  },
+                  "waiting_step": {
+                    "type": "string"
+                  },
+                  "waiting_category": {
+                    "type": "string"
+                  },
+                  "count": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
                 }
               }
             }
@@ -1007,22 +2055,72 @@
               "merged_to_accepted_median_delta_seconds"
             ],
             "properties": {
-              "wip_delta": {"type": ["integer", "null"]},
-              "accepted_delta": {"type": ["integer", "null"]},
-              "accepted_per_hour_delta": {"type": ["number", "null"]},
-              "rework_rate_delta": {"type": ["number", "null"]},
-              "claimed_to_merged_median_delta_seconds": {"type": ["number", "null"]},
-              "merged_to_accepted_median_delta_seconds": {"type": ["number", "null"]}
+              "wip_delta": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "accepted_delta": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "accepted_per_hour_delta": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "rework_rate_delta": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "claimed_to_merged_median_delta_seconds": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "merged_to_accepted_median_delta_seconds": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
             }
           },
-          "findings": {"type": "array", "items": {"type": "string"}},
-          "digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
-          "authority": {"const": "advisory_only"},
-          "executionAuthorized": {"const": false},
-          "grants_execution_authority": {"const": false},
-          "auto_import": {"const": false},
-          "acceptance_granted": {"const": false},
-          "production_gate": {"const": "HOLD"}
+          "findings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "authority": {
+            "const": "advisory_only"
+          },
+          "executionAuthorized": {
+            "const": false
+          },
+          "grants_execution_authority": {
+            "const": false
+          },
+          "auto_import": {
+            "const": false
+          },
+          "acceptance_granted": {
+            "const": false
+          },
+          "production_gate": {
+            "const": "HOLD"
+          }
         }
       }
     },
@@ -1031,17 +2129,55 @@
       "name": "compare_matched_cohorts",
       "uri": "proc://wellmanifest-opportunity-lifecycle/compare-matched-cohorts/v1",
       "desc": "Compare two lifecycle measurement windows strictly across matched (repo, item_id) keys read-only without imputing missing durations or granting authority.",
-      "effects": ["pure"],
+      "effects": [
+        "pure"
+      ],
       "runtimeRef": "standard/cohort_comparison.py:compare_matched_cohorts",
-      "tags": ["opportunity-lifecycle", "throughput", "matched-cohort", "atlas-r660"],
+      "tags": [
+        "opportunity-lifecycle",
+        "throughput",
+        "matched-cohort",
+        "atlas-r660"
+      ],
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["left_window", "right_window"],
+        "required": [
+          "left_window",
+          "right_window"
+        ],
         "properties": {
-          "left_window": {"type": "object"},
-          "right_window": {"type": "object"},
-          "allow_overlapping_windows": {"type": "boolean"}
+          "left_window": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "number",
+                "integer",
+                "boolean",
+                "null",
+                "array",
+                "object"
+              ]
+            }
+          },
+          "right_window": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "number",
+                "integer",
+                "boolean",
+                "null",
+                "array",
+                "object"
+              ]
+            }
+          },
+          "allow_overlapping_windows": {
+            "type": "boolean"
+          }
         }
       },
       "outputSchema": {
@@ -1065,12 +2201,26 @@
           "production_gate"
         ],
         "properties": {
-          "schema": {"const": "wellmanifest.opportunity-lifecycle/matched-cohort-comparison/v1"},
-          "valid": {"type": "boolean"},
-          "status": {"type": "string", "enum": ["COMPARED", "HOLD"]},
+          "schema": {
+            "const": "wellmanifest.opportunity-lifecycle/matched-cohort-comparison/v1"
+          },
+          "valid": {
+            "type": "boolean"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "COMPARED",
+              "HOLD"
+            ]
+          },
           "comparability": {
             "type": "string",
-            "enum": ["EXACT_MATCH", "PARTIAL_MATCH", "NOT_COMPARABLE"]
+            "enum": [
+              "EXACT_MATCH",
+              "PARTIAL_MATCH",
+              "NOT_COMPARABLE"
+            ]
           },
           "left_window_summary": {
             "type": "object",
@@ -1086,44 +2236,99 @@
               "merge_to_accept"
             ],
             "properties": {
-              "window_id": {"type": "string"},
-              "total_items": {"type": "integer", "minimum": 0},
-              "merged_count": {"type": "integer", "minimum": 0},
-              "accepted_count": {"type": "integer", "minimum": 0},
+              "window_id": {
+                "type": "string"
+              },
+              "total_items": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "merged_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "accepted_count": {
+                "type": "integer",
+                "minimum": 0
+              },
               "assigned_to_merge": {
                 "type": "object",
                 "additionalProperties": false,
-                "required": ["n", "p50_seconds"],
+                "required": [
+                  "n",
+                  "p50_seconds"
+                ],
                 "properties": {
-                  "n": {"type": "integer", "minimum": 0},
-                  "p50_seconds": {"type": ["number", "null"]}
+                  "n": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "p50_seconds": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  }
                 }
               },
               "active": {
                 "type": "object",
                 "additionalProperties": false,
-                "required": ["n", "p50_seconds"],
+                "required": [
+                  "n",
+                  "p50_seconds"
+                ],
                 "properties": {
-                  "n": {"type": "integer", "minimum": 0},
-                  "p50_seconds": {"type": ["number", "null"]}
+                  "n": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "p50_seconds": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  }
                 }
               },
               "wait": {
                 "type": "object",
                 "additionalProperties": false,
-                "required": ["n", "p50_seconds"],
+                "required": [
+                  "n",
+                  "p50_seconds"
+                ],
                 "properties": {
-                  "n": {"type": "integer", "minimum": 0},
-                  "p50_seconds": {"type": ["number", "null"]}
+                  "n": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "p50_seconds": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  }
                 }
               },
               "merge_to_accept": {
                 "type": "object",
                 "additionalProperties": false,
-                "required": ["n", "p50_seconds"],
+                "required": [
+                  "n",
+                  "p50_seconds"
+                ],
                 "properties": {
-                  "n": {"type": "integer", "minimum": 0},
-                  "p50_seconds": {"type": ["number", "null"]}
+                  "n": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "p50_seconds": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  }
                 }
               }
             }
@@ -1142,44 +2347,99 @@
               "merge_to_accept"
             ],
             "properties": {
-              "window_id": {"type": "string"},
-              "total_items": {"type": "integer", "minimum": 0},
-              "merged_count": {"type": "integer", "minimum": 0},
-              "accepted_count": {"type": "integer", "minimum": 0},
+              "window_id": {
+                "type": "string"
+              },
+              "total_items": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "merged_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "accepted_count": {
+                "type": "integer",
+                "minimum": 0
+              },
               "assigned_to_merge": {
                 "type": "object",
                 "additionalProperties": false,
-                "required": ["n", "p50_seconds"],
+                "required": [
+                  "n",
+                  "p50_seconds"
+                ],
                 "properties": {
-                  "n": {"type": "integer", "minimum": 0},
-                  "p50_seconds": {"type": ["number", "null"]}
+                  "n": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "p50_seconds": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  }
                 }
               },
               "active": {
                 "type": "object",
                 "additionalProperties": false,
-                "required": ["n", "p50_seconds"],
+                "required": [
+                  "n",
+                  "p50_seconds"
+                ],
                 "properties": {
-                  "n": {"type": "integer", "minimum": 0},
-                  "p50_seconds": {"type": ["number", "null"]}
+                  "n": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "p50_seconds": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  }
                 }
               },
               "wait": {
                 "type": "object",
                 "additionalProperties": false,
-                "required": ["n", "p50_seconds"],
+                "required": [
+                  "n",
+                  "p50_seconds"
+                ],
                 "properties": {
-                  "n": {"type": "integer", "minimum": 0},
-                  "p50_seconds": {"type": ["number", "null"]}
+                  "n": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "p50_seconds": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  }
                 }
               },
               "merge_to_accept": {
                 "type": "object",
                 "additionalProperties": false,
-                "required": ["n", "p50_seconds"],
+                "required": [
+                  "n",
+                  "p50_seconds"
+                ],
                 "properties": {
-                  "n": {"type": "integer", "minimum": 0},
-                  "p50_seconds": {"type": ["number", "null"]}
+                  "n": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "p50_seconds": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  }
                 }
               }
             }
@@ -1197,10 +2457,24 @@
               "deltas"
             ],
             "properties": {
-              "matched_count": {"type": "integer", "minimum": 0},
-              "left_only_count": {"type": "integer", "minimum": 0},
-              "right_only_count": {"type": "integer", "minimum": 0},
-              "matched_keys": {"type": "array", "items": {"type": "string"}},
+              "matched_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "left_only_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "right_only_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "matched_keys": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
               "left_matched": {
                 "type": "object",
                 "additionalProperties": false,
@@ -1214,43 +2488,96 @@
                   "merge_to_accept"
                 ],
                 "properties": {
-                  "total_items": {"type": "integer", "minimum": 0},
-                  "merged_count": {"type": "integer", "minimum": 0},
-                  "accepted_count": {"type": "integer", "minimum": 0},
+                  "total_items": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "merged_count": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "accepted_count": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
                   "assigned_to_merge": {
                     "type": "object",
                     "additionalProperties": false,
-                    "required": ["n", "p50_seconds"],
+                    "required": [
+                      "n",
+                      "p50_seconds"
+                    ],
                     "properties": {
-                      "n": {"type": "integer", "minimum": 0},
-                      "p50_seconds": {"type": ["number", "null"]}
+                      "n": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "p50_seconds": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      }
                     }
                   },
                   "active": {
                     "type": "object",
                     "additionalProperties": false,
-                    "required": ["n", "p50_seconds"],
+                    "required": [
+                      "n",
+                      "p50_seconds"
+                    ],
                     "properties": {
-                      "n": {"type": "integer", "minimum": 0},
-                      "p50_seconds": {"type": ["number", "null"]}
+                      "n": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "p50_seconds": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      }
                     }
                   },
                   "wait": {
                     "type": "object",
                     "additionalProperties": false,
-                    "required": ["n", "p50_seconds"],
+                    "required": [
+                      "n",
+                      "p50_seconds"
+                    ],
                     "properties": {
-                      "n": {"type": "integer", "minimum": 0},
-                      "p50_seconds": {"type": ["number", "null"]}
+                      "n": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "p50_seconds": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      }
                     }
                   },
                   "merge_to_accept": {
                     "type": "object",
                     "additionalProperties": false,
-                    "required": ["n", "p50_seconds"],
+                    "required": [
+                      "n",
+                      "p50_seconds"
+                    ],
                     "properties": {
-                      "n": {"type": "integer", "minimum": 0},
-                      "p50_seconds": {"type": ["number", "null"]}
+                      "n": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "p50_seconds": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      }
                     }
                   }
                 }
@@ -1268,49 +2595,105 @@
                   "merge_to_accept"
                 ],
                 "properties": {
-                  "total_items": {"type": "integer", "minimum": 0},
-                  "merged_count": {"type": "integer", "minimum": 0},
-                  "accepted_count": {"type": "integer", "minimum": 0},
+                  "total_items": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "merged_count": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "accepted_count": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
                   "assigned_to_merge": {
                     "type": "object",
                     "additionalProperties": false,
-                    "required": ["n", "p50_seconds"],
+                    "required": [
+                      "n",
+                      "p50_seconds"
+                    ],
                     "properties": {
-                      "n": {"type": "integer", "minimum": 0},
-                      "p50_seconds": {"type": ["number", "null"]}
+                      "n": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "p50_seconds": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      }
                     }
                   },
                   "active": {
                     "type": "object",
                     "additionalProperties": false,
-                    "required": ["n", "p50_seconds"],
+                    "required": [
+                      "n",
+                      "p50_seconds"
+                    ],
                     "properties": {
-                      "n": {"type": "integer", "minimum": 0},
-                      "p50_seconds": {"type": ["number", "null"]}
+                      "n": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "p50_seconds": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      }
                     }
                   },
                   "wait": {
                     "type": "object",
                     "additionalProperties": false,
-                    "required": ["n", "p50_seconds"],
+                    "required": [
+                      "n",
+                      "p50_seconds"
+                    ],
                     "properties": {
-                      "n": {"type": "integer", "minimum": 0},
-                      "p50_seconds": {"type": ["number", "null"]}
+                      "n": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "p50_seconds": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      }
                     }
                   },
                   "merge_to_accept": {
                     "type": "object",
                     "additionalProperties": false,
-                    "required": ["n", "p50_seconds"],
+                    "required": [
+                      "n",
+                      "p50_seconds"
+                    ],
                     "properties": {
-                      "n": {"type": "integer", "minimum": 0},
-                      "p50_seconds": {"type": ["number", "null"]}
+                      "n": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "p50_seconds": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      }
                     }
                   }
                 }
               },
               "deltas": {
-                "type": ["object", "null"],
+                "type": [
+                  "object",
+                  "null"
+                ],
                 "additionalProperties": false,
                 "required": [
                   "merged_count_delta",
@@ -1321,24 +2704,68 @@
                   "merge_to_accept_p50_delta_seconds"
                 ],
                 "properties": {
-                  "merged_count_delta": {"type": "integer"},
-                  "accepted_count_delta": {"type": "integer"},
-                  "assigned_to_merge_p50_delta_seconds": {"type": ["number", "null"]},
-                  "active_p50_delta_seconds": {"type": ["number", "null"]},
-                  "wait_p50_delta_seconds": {"type": ["number", "null"]},
-                  "merge_to_accept_p50_delta_seconds": {"type": ["number", "null"]}
+                  "merged_count_delta": {
+                    "type": "integer"
+                  },
+                  "accepted_count_delta": {
+                    "type": "integer"
+                  },
+                  "assigned_to_merge_p50_delta_seconds": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "active_p50_delta_seconds": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "wait_p50_delta_seconds": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "merge_to_accept_p50_delta_seconds": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  }
                 }
               }
             }
           },
-          "findings": {"type": "array", "items": {"type": "string"}},
-          "report_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
-          "authority": {"const": "advisory_only"},
-          "executionAuthorized": {"const": false},
-          "grants_execution_authority": {"const": false},
-          "auto_import": {"const": false},
-          "acceptance_granted": {"const": false},
-          "production_gate": {"const": "HOLD"}
+          "findings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "report_digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "authority": {
+            "const": "advisory_only"
+          },
+          "executionAuthorized": {
+            "const": false
+          },
+          "grants_execution_authority": {
+            "const": false
+          },
+          "auto_import": {
+            "const": false
+          },
+          "acceptance_granted": {
+            "const": false
+          },
+          "production_gate": {
+            "const": "HOLD"
+          }
         }
       }
     },
@@ -1347,17 +2774,69 @@
       "name": "evaluate_scope_comparison_guard",
       "uri": "proc://wellmanifest-opportunity-lifecycle/evaluate-scope-comparison-guard/v1",
       "desc": "Evaluate cross-scope readback and cohort non-comparability, blocking invalid sums, regression claims, entity double-counting, and empty-stage extrapolation without granting authority.",
-      "effects": ["pure"],
+      "effects": [
+        "pure"
+      ],
       "runtimeRef": "standard/scope_comparison_guard.py:evaluate_scope_comparison_guard",
-      "tags": ["opportunity-lifecycle", "scope-comparison-guard", "non-comparability", "atlas-r660"],
+      "tags": [
+        "opportunity-lifecycle",
+        "scope-comparison-guard",
+        "non-comparability",
+        "atlas-r660"
+      ],
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["snapshots"],
+        "required": [
+          "snapshots"
+        ],
         "properties": {
-          "snapshots": {"type": "array", "items": {"type": "object"}},
-          "claimed_comparisons": {"type": ["array", "null"], "items": {"type": "object"}},
-          "required_stages": {"type": ["array", "null"], "items": {"type": "string"}}
+          "snapshots": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": {
+                "type": [
+                  "string",
+                  "number",
+                  "integer",
+                  "boolean",
+                  "null",
+                  "array",
+                  "object"
+                ]
+              }
+            }
+          },
+          "claimed_comparisons": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "object",
+              "additionalProperties": {
+                "type": [
+                  "string",
+                  "number",
+                  "integer",
+                  "boolean",
+                  "null",
+                  "array",
+                  "object"
+                ]
+              }
+            }
+          },
+          "required_stages": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            }
+          }
         }
       },
       "outputSchema": {
@@ -1383,13 +2862,37 @@
           "production_gate"
         ],
         "properties": {
-          "schema": {"const": "wellmanifest.opportunity-lifecycle/scope-comparison-guard/v1"},
-          "valid": {"type": "boolean"},
-          "status": {"type": "string", "enum": ["SEPARATE_SCOPES_PRESERVED", "HOLD"]},
-          "snapshot_count": {"type": "integer", "minimum": 0},
-          "blocked_claim_count": {"type": "integer", "minimum": 0},
-          "allowed_claim_count": {"type": "integer", "minimum": 0},
-          "missing_stages": {"type": "array", "items": {"type": "string"}},
+          "schema": {
+            "const": "wellmanifest.opportunity-lifecycle/scope-comparison-guard/v1"
+          },
+          "valid": {
+            "type": "boolean"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "SEPARATE_SCOPES_PRESERVED",
+              "HOLD"
+            ]
+          },
+          "snapshot_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "blocked_claim_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "allowed_claim_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "missing_stages": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
           "pairwise_compatibility": {
             "type": "array",
             "items": {
@@ -1403,11 +2906,24 @@
                 "blocking_reasons"
               ],
               "properties": {
-                "left_snapshot_id": {"type": "string"},
-                "right_snapshot_id": {"type": "string"},
-                "comparable_for_regression": {"type": "boolean"},
-                "summable_without_overlap": {"type": "boolean"},
-                "blocking_reasons": {"type": "array", "items": {"type": "string"}}
+                "left_snapshot_id": {
+                  "type": "string"
+                },
+                "right_snapshot_id": {
+                  "type": "string"
+                },
+                "comparable_for_regression": {
+                  "type": "boolean"
+                },
+                "summable_without_overlap": {
+                  "type": "boolean"
+                },
+                "blocking_reasons": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
               }
             }
           },
@@ -1416,23 +2932,62 @@
             "items": {
               "type": "object",
               "additionalProperties": false,
-              "required": ["claim_id", "kind", "allowed", "blocking_reasons"],
+              "required": [
+                "claim_id",
+                "kind",
+                "allowed",
+                "blocking_reasons"
+              ],
               "properties": {
-                "claim_id": {"type": "string"},
-                "kind": {"type": ["string", "null"]},
-                "allowed": {"type": "boolean"},
-                "blocking_reasons": {"type": "array", "items": {"type": "string"}}
+                "claim_id": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "allowed": {
+                  "type": "boolean"
+                },
+                "blocking_reasons": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
               }
             }
           },
-          "findings": {"type": "array", "items": {"type": "string"}},
-          "report_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
-          "authority": {"const": "advisory_only"},
-          "grants_execution_authority": {"const": false},
-          "executionAuthorized": {"const": false},
-          "auto_import": {"const": false},
-          "acceptance_granted": {"const": false},
-          "production_gate": {"const": "HOLD"}
+          "findings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "report_digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "authority": {
+            "const": "advisory_only"
+          },
+          "grants_execution_authority": {
+            "const": false
+          },
+          "executionAuthorized": {
+            "const": false
+          },
+          "auto_import": {
+            "const": false
+          },
+          "acceptance_granted": {
+            "const": false
+          },
+          "production_gate": {
+            "const": "HOLD"
+          }
         }
       }
     }
