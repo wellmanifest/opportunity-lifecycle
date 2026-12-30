@@ -1,0 +1,77 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-021",
+  "summary": "Harden nested DockURI inputSchema objects fail-closed",
+  "workstream": "integration",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-021/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "operations/dockuri.json",
+    "operations/test_dockuri_manifest.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "ef0ed97ddc22d886f4e8f14deb3e5cc056b74569",
+    "targetBranch": "main",
+    "outcome": "Harden all 14 unclosed nested inputSchema objects across all 9 operations in operations/dockuri.json with explicit typed JSON-value additionalProperties (zero $ref/$recursiveRef/$dynamicRef) and extend operations/test_dockuri_manifest.py to recursively verify both inputSchema and outputSchema.",
+    "nonGoals": [
+      "Do not modify standard/* or tests/*.",
+      "Do not introduce $ref, $recursiveRef, or $dynamicRef in operations/dockuri.json."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 15,
+    "budgets": {
+      "maxImplementationFiles": 2,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Enforce explicit typed additionalProperties on all 14 nested inputSchema objects (keeping zero $ref) and scan both inputSchema and outputSchema in test_all_schemas_are_recursively_closed.",
+      "components": [
+        {
+          "name": "dockuri-manifest",
+          "paths": [
+            "operations/dockuri.json",
+            "operations/test_dockuri_manifest.py"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s operations -p 'test_*.py' -v",
+          "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -q",
+          "PYTHONDONTWRITEBYTECODE=1 ./project/governance-check.sh --actor agent",
+          "PYTHONDONTWRITEBYTECODE=1 wellman check"
+        ],
+        "evidence": "All tests pass including recursive inputSchema+outputSchema closure and zero-$ref guard; GOV-PASS; wellman check 0 errors."
+      }
+    ]
+  }
+}
